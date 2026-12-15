@@ -388,6 +388,19 @@ footer p{margin:22px 0 0}
 header.on .lamp .bulb{fill:#fff3c4}header.on .lamp .beam{opacity:1}
 header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
 @media(max-width:700px){.lamp{top:20px;right:6px;scale:.72;transform-origin:100% 0}.lamp .pull em{display:none}}
+.aw-intro{align-items:center}
+.aw-kick{margin:0 0 6px;font:400 16px Anton,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);display:flex;align-items:center;gap:10px}
+.aw-kick::after{content:"";flex:0 0 60px;height:2px;background:var(--caramel)}
+.aw-title{font-size:clamp(32px,4.4vw,52px);line-height:1.05;color:var(--denim2);text-transform:uppercase;margin:0 0 18px}
+.env{position:relative;background:linear-gradient(160deg,#fbf2e2,#efe0c4);color:#1f2a38;border-radius:10px;padding:142px 26px 26px;box-shadow:0 18px 36px #0c152230;overflow:hidden;rotate:1.5deg;transition:rotate .3s}
+.env:hover{rotate:0deg}
+.env-flap{position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(180deg,#e9d3ae,#dcc196);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .5s}
+.env:hover .env-flap{transform:rotateX(35deg)}
+.seal{position:absolute;left:50%;top:58px;translate:-50% 0;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9854c,#8a3b2e 70%);color:#fff6e6;display:grid;place-content:center;text-align:center;font:400 22px/1 Anton,sans-serif;box-shadow:0 0 0 5px #8a3b2e55,0 8px 16px #0005;animation:sealp 2.6s ease-in-out infinite}
+.seal small{display:block;font:700 10px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;margin-top:2px}
+@keyframes sealp{50%{transform:scale(1.06) rotate(-6deg)}}
+.secret{position:absolute;right:14px;top:16px;font:400 13px Anton,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a6423a;border:2px solid #a6423a;padding:2px 8px;border-radius:4px;rotate:12deg;opacity:.85}
+.env p{margin:0;text-align:center;font:italic 600 19px/1.45 Fraunces,Georgia,serif;color:#1f2a38}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -478,15 +491,17 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
     <div class="sec-h"><h2>🏆 Đề cử</h2><span class="doodle">vote cho nhau nha ✿</span></div>
     <div class="aw-intro">
       <div class="aw-lead">
-        <p class="big-p">Một năm chạy deadline cùng nhau, chắc ai cũng từng được đồng đội "cứu" ít nhất một lần 🫶</p>
-        <p class="big-p">EB Awards là dịp để mình nói cảm ơn nhau theo cách vui nhất: tự tay vote cho những bạn đã làm năm 2026 của EB thêm xịn.</p>
-        <p>Không giám khảo, không KPI, chỉ có phiếu bầu của cả nhà.</p>
+        <p class="aw-kick">EB Awards 2026</p>
+        <h3 class="aw-title">Chọn dàn cast đỉnh nhất mùa phim 2026</h3>
+        <p class="big-p">Cả năm làm hậu trường kể chuyện cho người khác, giờ là lúc tất cả thành viên EB tự tay cầm lá phiếu để vinh danh đồng đội của mình!</p>
+        <p class="big-p">Ở suất chiếu EB Highlight Reel năm nay, chính bạn là thành viên ban giám khảo: hãy chọn ra những dàn cast xứng đáng và đầy tự hào.</p>
       </div>
-      <ul class="why">
-        <li><b>Ghi nhận nhau</b><span>Việc to hay việc nhỏ âm thầm đều đáng được gọi tên</span></li>
-        <li><b>Cả nhà cùng chọn</b><span>Ai cũng được vote, ai cũng có thể lên nhận giải</span></li>
-        <li><b>Hồi hộp xíu</b><span>19:00 mới mở phong thư, trước đó tuyệt đối no spoil</span></li>
-      </ul>
+      <div class="env" aria-label="Phong thư niêm phong">
+        <div class="env-flap" aria-hidden="true"></div>
+        <span class="seal" aria-hidden="true">EB<small>23.12</small></span>
+        <span class="secret" aria-hidden="true">Top secret</span>
+        <p>Mọi lá phiếu sẽ được niêm phong tuyệt mật cho tới giây phút xé phong thư tại The Deck tối 23/12<br>cân nhắc thật kỹ nha!</p>
+      </div>
     </div>
 
     <h3 class="sub">5 hạng mục</h3>
@@ -716,7 +731,7 @@ if(mine&&mine.name)fill();
   // scroll reveal + darkroom develop
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll(".pol").forEach((p,k)=>{p.style.transitionDelay=(k%7)*.08+"s";p.querySelector("img").style.transitionDelay=(k%7)*.18+"s";io.observe(p)});
-  if(!still)document.querySelectorAll(".scene,.note,.why li,.aw,.how li,.card").forEach(el=>{el.classList.add("rv");io.observe(el)});
+  if(!still)document.querySelectorAll(".scene,.note,.env,.aw,.how li,.card").forEach(el=>{el.classList.add("rv");io.observe(el)});
 }
 // award cards: tilt, bounce and emoji pops
 {
