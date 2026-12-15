@@ -356,7 +356,21 @@ footer p{margin:22px 0 0}
 .finale a{display:inline-block;background:#fff6e6;color:#16263d;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
 .nf .pf{position:absolute}
 @media(max-width:700px){.ep{grid-template-columns:30px minmax(0,1fr);gap:10px 12px}.ep-no{font-size:26px}.ep .thumb{grid-column:2}.ep-tx{grid-column:1/-1}}
-.devhint{margin:14px 0 0;font:italic 600 16px Fraunces,Georgia,serif;color:#f3ead9aa}
+.howto{display:flex;align-items:center;gap:10px;margin-top:18px}
+.hw-tx{position:relative;background:#fff6e6;color:#16263d;padding:10px 18px 9px;border-radius:4px;rotate:-2deg;box-shadow:0 10px 22px #0008;text-align:center}
+.hw-tx::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;translate:-50% 0;rotate:3deg;background:repeating-linear-gradient(45deg,#e9c9a5dd 0 6px,#f3ead9dd 6px 12px)}
+.hw-tx p{margin:0;font:italic 600 17px/1.3 Fraunces,Georgia,serif}
+.hw-done{display:none}.howto.done .hw-go{display:none}.howto.done .hw-done{display:block}
+.hw-m{display:none}@media(hover:none){.hw-d{display:none}.hw-m{display:inline}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.dots i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #b8733f;transition:background .3s,transform .3s}
+.dots i.on{background:#b8733f;transform:scale(1.2)}
+.hand{font-size:30px;line-height:1;animation:pointl 1s ease-in-out infinite}
+.hand.hl::before{content:"👈"}.hand.hr::before{content:"👉"}.hand.hr{animation-name:pointr}
+@keyframes pointl{50%{transform:translateX(-8px)}}@keyframes pointr{50%{transform:translateX(8px)}}
+@media(max-width:1239px){.hand.hl::before,.hand.hr::before{content:"👇"}.hand{animation-name:pointd!important}}
+@keyframes pointd{50%{transform:translateY(8px)}}
+.howto.done .hand{visibility:hidden}
 .lamp{position:absolute;top:26px;right:clamp(14px,20vw,300px);z-index:5;width:84px;height:150px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 0;animation:lampsw 5s ease-in-out infinite alternate}
 @keyframes lampsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .lamp .cord{position:absolute;left:41px;top:0;width:2px;height:34px;background:#0c1522}
@@ -406,7 +420,7 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
         <a class="btn" href="#join">🎟️ Đặt vé</a>
         <a class="btn ghost" href="#vote">🏆 Đề cử</a>
       </div>
-      <p class="devhint">psst, rê đèn soi đủ 6 tấm ảnh là có bất ngờ đó ✦</p>
+      <div class="howto" id="howto" role="status"><span class="hand hl" aria-hidden="true"></span><div class="hw-tx"><p class="hw-go"><span class="hw-d">Rê đèn lên cuộn phim để rửa ảnh</span><span class="hw-m">Chạm vào ảnh trên cuộn phim để rửa ảnh</span><br>rửa đủ 6 tấm là có bất ngờ!</p><p class="hw-done">🎉 Bạn đã rửa xong cuộn phim!</p><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="hand hr" aria-hidden="true"></span></div>
       <div class="film-h"><div class="roll" data-from="0"></div><span class="stk t" style="left:6%;rotate:-6deg;font-size:20px">Woo-hoo!</span><span class="stk g" style="right:8%;top:4px">✿</span></div>
       <div class="ticket" role="img" aria-label="Vé: Thứ Tư 23/12/2026, 16:30 đến 20:00, The Deck Saigon">
         <div class="main">
@@ -677,7 +691,7 @@ if(mine&&mine.name)fill();
   const setOn=on=>{hdr.classList.toggle("on",on);lights.setAttribute("aria-pressed",on);lights.setAttribute("aria-label",on?"Tắt đèn sân khấu":"Bật đèn sân khấu");lights.querySelector("em").textContent=on?"tắt đèn":"kéo đèn"};
   lights.onclick=()=>{lights.classList.remove("tug");void lights.offsetWidth;lights.classList.add("tug");setOn(!hdr.classList.contains("on"))};
   const party=()=>{const r=hdr.getBoundingClientRect();for(let k=0;k<36;k++){const c=document.createElement("i");c.className="conf";c.textContent="✦✿★♡🎞️"[k%5]||"✦";c.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*20}%;color:${["#ffd98a","#fff6e6","#e9c9a5","#f3b8b0"][k%4]};animation-delay:${(Math.random()*.6).toFixed(2)}s`;hdr.appendChild(c);setTimeout(()=>c.remove(),3200)}};
-  const paint=()=>{FR.forEach(f=>f.classList.toggle("dev",dev.has(+f.dataset.i)))};
+  const paint=()=>{document.querySelectorAll("#howto .dots i").forEach((d,k)=>d.classList.toggle("on",k<dev.size));$("#howto").classList.toggle("done",dev.size>=GOAL);FR.forEach(f=>f.classList.toggle("dev",dev.has(+f.dataset.i)))};
   function develop(i){if(dev.has(i))return;dev.add(i);try{localStorage.setItem(KEY,JSON.stringify([...dev]))}catch(e){}
     paint();FR.forEach(f=>{if(+f.dataset.i===i){f.classList.remove("pop");void f.offsetWidth;f.classList.add("pop")}});
     if(dev.size===GOAL){say("🎉 Rửa xong 6 khoảnh khắc! Đèn sân khấu bật sáng nè",4200);party();setOn(true)}
