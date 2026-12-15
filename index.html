@@ -83,10 +83,6 @@ header h1 .studio small{font-family:Fraunces,Georgia,serif;font-style:italic;fon
 .film-h .fr{width:120px;margin:0 10px 0 0}
 @keyframes rollH{to{transform:translateX(-50%)}}
 .film-h .stk{top:-2px}
-.devbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px}
-.devc,.lights{font:italic 600 16px Fraunces,Georgia,serif;color:#fff6e6;background:#0c152299;border-radius:999px;padding:6px 16px;margin:0;box-shadow:inset 0 0 0 1.5px #e9c9a566}
-.devc b{color:#ffd98a;font-weight:400}
-.lights{border:0;cursor:pointer;min-height:40px}.lights:hover{background:#e9c9a533}
 header.on .spot{opacity:0}.spot{transition:opacity 1.2s}
 header.on .fr img{filter:none}header.on .fr em{opacity:1}
 .toast{position:fixed;left:50%;bottom:28px;z-index:7;transform:translate(-50%,-20px) rotate(-2deg);opacity:0;pointer-events:none;background:#fff6e6;color:#16263d;font:italic 600 21px/1.2 Fraunces,Georgia,serif;padding:12px 22px;border-radius:14px;box-shadow:0 0 0 3px #b8733f,0 20px 40px #000a;transition:.5s;text-align:center;width:max-content;max-width:90vw}
@@ -360,6 +356,24 @@ footer p{margin:22px 0 0}
 .finale a{display:inline-block;background:#fff6e6;color:#16263d;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
 .nf .pf{position:absolute}
 @media(max-width:700px){.ep{grid-template-columns:30px minmax(0,1fr);gap:10px 12px}.ep-no{font-size:26px}.ep .thumb{grid-column:2}.ep-tx{grid-column:1/-1}}
+.devhint{margin:14px 0 0;font:italic 600 16px Fraunces,Georgia,serif;color:#f3ead9aa}
+.lamp{position:absolute;top:26px;right:clamp(14px,20vw,300px);z-index:5;width:84px;height:150px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 0;animation:lampsw 5s ease-in-out infinite alternate}
+@keyframes lampsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.lamp .cord{position:absolute;left:41px;top:0;width:2px;height:34px;background:#0c1522}
+.lamp .shade{position:absolute;left:2px;top:30px;width:80px;height:70px;filter:drop-shadow(0 6px 10px #0009)}
+.lamp .bulb{transition:fill .3s}
+.lamp .beam{position:absolute;left:50%;top:94px;width:260px;height:340px;translate:-50% 0;background:radial-gradient(60% 100% at 50% 0,#ffe9c466,transparent 70%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0;transition:opacity .5s;pointer-events:none}
+.lamp .pull{position:absolute;left:66px;top:76px;display:flex;flex-direction:column;align-items:center;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.lamp .pull i{width:2px;height:34px;background:#e9c9a5}
+.lamp .pull i::after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#e9c9a5;margin:32px 0 0 -5px;box-shadow:0 0 0 2px #7a4f31}
+.lamp .pull em{font:italic 600 14px Fraunces,Georgia,serif;color:#f3ead9bb;white-space:nowrap;margin-top:16px;rotate:-6deg}
+.lamp:hover .pull{transform:translateY(6px)}
+.lamp.tug .pull{animation:tug .5s}
+@keyframes tug{40%{transform:translateY(22px)}}
+.lamp:focus-visible{outline:3px solid #e9c9a5;outline-offset:4px;border-radius:8px}
+header.on .lamp .bulb{fill:#fff3c4}header.on .lamp .beam{opacity:1}
+header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
+@media(max-width:700px){.lamp{top:20px;right:6px;scale:.72;transform-origin:100% 0}.lamp .pull em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -376,6 +390,7 @@ footer p{margin:22px 0 0}
   <div class="floor" aria-hidden="true"></div>
   <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"></div>
+  <button class="lamp" type="button" id="lights" aria-pressed="false" aria-label="Bật đèn sân khấu"><span class="cord" aria-hidden="true"></span><svg class="shade" viewBox="0 0 80 70" aria-hidden="true"><rect x="34" y="0" width="12" height="14" rx="3" fill="#3a4a63"/><path d="M22 14h36l16 40H6z" fill="#b8733f"/><path d="M22 14h36l4 10H18z" fill="#e9c9a5" opacity=".5"/><ellipse class="bulb" cx="40" cy="56" rx="14" ry="7" fill="#5d6673"/></svg><span class="beam" aria-hidden="true"></span><span class="pull" aria-hidden="true"><i></i><em>kéo đèn</em></span></button>
   <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
   <svg class="beams" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ead9" stop-opacity=".32"/><stop offset="1" stop-color="#f3ead9" stop-opacity="0"/></linearGradient></defs>
@@ -391,7 +406,7 @@ footer p{margin:22px 0 0}
         <a class="btn" href="#join">🎟️ Đặt vé</a>
         <a class="btn ghost" href="#vote">🏆 Đề cử</a>
       </div>
-      <div class="devbar"><p class="devc" id="devc" aria-live="polite">🔦 Soi đèn để rửa ảnh · <b id="devn">0</b>/21</p><button class="lights" type="button" id="lights" aria-pressed="false">💡 Bật đèn sân khấu</button></div>
+      <p class="devhint">psst, rê đèn soi đủ 6 tấm ảnh là có bất ngờ đó ✦</p>
       <div class="film-h"><div class="roll" data-from="0"></div><span class="stk t" style="left:6%;rotate:-6deg;font-size:20px">Woo-hoo!</span><span class="stk g" style="right:8%;top:4px">✿</span></div>
       <div class="ticket" role="img" aria-label="Vé: Thứ Tư 23/12/2026, 16:30 đến 20:00, The Deck Saigon">
         <div class="main">
@@ -656,17 +671,17 @@ if(mine&&mine.name)fill();
   lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
   let sx0=null;lb.addEventListener("pointerdown",e=>{sx0=e.clientX});lb.addEventListener("pointerup",e=>{if(sx0!==null&&Math.abs(e.clientX-sx0)>50)show(cur+(e.clientX<sx0?1:-1));sx0=null});
   // develop counter
-  const KEY="eb2026-dev";let dev=new Set();try{dev=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+  const KEY="eb2026-dev6",GOAL=6;let dev=new Set();try{dev=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
   const FR=[...document.querySelectorAll(".fr")],toast=$("#toast"),lights=$("#lights");
   const say=(t,ms)=>{toast.textContent=t;toast.classList.add("show");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("show"),ms||2600)};
-  const setOn=on=>{hdr.classList.toggle("on",on);lights.setAttribute("aria-pressed",on);lights.textContent=on?"🌙 Tắt đèn, soi tiếp":"💡 Bật đèn sân khấu"};
-  lights.onclick=()=>setOn(!hdr.classList.contains("on"));
+  const setOn=on=>{hdr.classList.toggle("on",on);lights.setAttribute("aria-pressed",on);lights.setAttribute("aria-label",on?"Tắt đèn sân khấu":"Bật đèn sân khấu");lights.querySelector("em").textContent=on?"tắt đèn":"kéo đèn"};
+  lights.onclick=()=>{lights.classList.remove("tug");void lights.offsetWidth;lights.classList.add("tug");setOn(!hdr.classList.contains("on"))};
   const party=()=>{const r=hdr.getBoundingClientRect();for(let k=0;k<36;k++){const c=document.createElement("i");c.className="conf";c.textContent="✦✿★♡🎞️"[k%5]||"✦";c.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*20}%;color:${["#ffd98a","#fff6e6","#e9c9a5","#f3b8b0"][k%4]};animation-delay:${(Math.random()*.6).toFixed(2)}s`;hdr.appendChild(c);setTimeout(()=>c.remove(),3200)}};
-  const paint=()=>{$("#devn").textContent=dev.size;FR.forEach(f=>f.classList.toggle("dev",dev.has(+f.dataset.i)))};
+  const paint=()=>{FR.forEach(f=>f.classList.toggle("dev",dev.has(+f.dataset.i)))};
   function develop(i){if(dev.has(i))return;dev.add(i);try{localStorage.setItem(KEY,JSON.stringify([...dev]))}catch(e){}
     paint();FR.forEach(f=>{if(+f.dataset.i===i){f.classList.remove("pop");void f.offsetWidth;f.classList.add("pop")}});
-    if(dev.size===N){say("🎉 Rửa xong cả cuộn phim 2026! Đèn sân khấu bật sáng nè",4200);party();setOn(true)}
-    else if([1,7,14].includes(dev.size))say(["","📸 Tấm đầu tiên đã hiện hình!"][dev.size]||`📸 Đã rửa ${dev.size}/${N} tấm, soi tiếp nha`)}
+    if(dev.size===GOAL){say("🎉 Rửa xong 6 khoảnh khắc! Đèn sân khấu bật sáng nè",4200);party();setOn(true)}
+    else if(dev.size<GOAL&&[1,3,5].includes(dev.size))say({1:"📸 Tấm đầu tiên đã hiện hình!",3:"📸 Được nửa đường rồi, soi tiếp nha",5:"✨ Còn 1 tấm nữa thôi!"}[dev.size])}
   paint();
   // spotlight
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
