@@ -296,6 +296,22 @@ footer p{margin:22px 0 0}
 .note:nth-child(2)::after{rotate:4deg;background:repeating-linear-gradient(45deg,#9fb8d6cc 0 6px,#f3ead9cc 6px 12px)}
 .rv{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .7s ease}
 .rv.in{opacity:1;translate:0 0}
+/* award cards: playful */
+.aw-cats{perspective:900px}
+.aw{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;cursor:pointer;will-change:transform}
+.aw:hover{--ty:-8px;box-shadow:0 22px 40px #0c152255}
+.aw .aw-ic{animation:float 3.2s ease-in-out infinite;transition:transform .3s}
+.aw2 .aw-ic{animation-delay:.4s}.aw3 .aw-ic{animation-delay:.8s}.aw4 .aw-ic{animation-delay:1.2s}.aw5 .aw-ic{animation-delay:1.6s}
+@keyframes float{50%{transform:translateY(-5px) rotate(-6deg)}}
+.aw:hover .aw-ic{animation:wig .6s ease-in-out infinite;background:#fff4}
+@keyframes wig{0%,100%{transform:rotate(-12deg) scale(1.15)}50%{transform:rotate(12deg) scale(1.15)}}
+.aw:hover .aw-no{color:#fff8;transform:rotate(-8deg) scale(1.15)}.aw-no{transition:.3s}
+.pick{position:absolute;top:58px;right:-6px;z-index:2;font:19px "Patrick Hand",cursive;background:#fff6e6;color:#16263d;padding:2px 12px 3px;border-radius:999px;box-shadow:0 6px 14px #0005;transform:rotate(8deg) scale(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.3,1.8,.5,1);white-space:nowrap;pointer-events:none}
+.aw:hover .pick,.aw.tap .pick{transform:rotate(8deg) scale(1)}
+.aw.boing{animation:boing .5s}
+@keyframes boing{30%{transform:scale(.94,1.05)}60%{transform:scale(1.04,.96)}}
+.pf{position:fixed;z-index:20;pointer-events:none;font-size:22px;animation:pf 1.1s ease-out forwards}
+@keyframes pf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rt)) scale(.6);opacity:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -391,7 +407,7 @@ footer p{margin:22px 0 0}
       </ul>
     </div>
 
-    <h3 class="sub">5 hạng mục năm nay</h3>
+    <h3 class="sub">5 hạng mục</h3>
     <div class="aw-cats" id="awCats"></div>
 
     <h3 class="sub">Cách bình chọn</h3>
@@ -399,7 +415,7 @@ footer p{margin:22px 0 0}
       <li><b>Đọc 5 hạng mục</b><span>Nghĩ xem năm nay ai hợp với từng vai nhất</span></li>
       <li><b>Chọn 1 đến 2 người mỗi hạng mục</b><span>Riêng Cặp đôi màn ảnh chọn đủ 1 cặp, không tự vote cho mình</span></li>
       <li><b>Ghi dẫn chứng</b><span>Bắt buộc ở cả 5 hạng mục, càng cụ thể càng tốt</span></li>
-      <li><b>Gửi trước 20/12</b><span>Bấm gửi trước hạn chót là xong</span></li>
+      <li><b>Hạn chót hết ngày 20/12</b><span>Gửi muộn nhất trong ngày 20/12 là được nha</span></li>
     </ol>
     <p class="rule">Mỗi người nhận tối đa 1 giải. Nếu người dẫn đầu đã có giải ở hạng mục trước, giải chuyển cho người có phiếu cao tiếp theo. Hòa phiếu thì BTC ưu tiên người có dẫn chứng cụ thể hơn.</p>
     <a class="next" href="#join"><span>Cảnh tiếp theo · 🎟️ Đặt vé</span><b>Đăng ký tham dự và bỏ phiếu EB Voting</b><i aria-hidden="true">↓</i></a>
@@ -445,7 +461,7 @@ footer p{margin:22px 0 0}
 
       <div class="submit">
         <div class="meter"><i id="meter"></i></div>
-        <div class="bar"><span><span class="dl">⏰ Hạn chót 20/12/2026</span><br><span class="status" id="sAll"></span></span><button class="btn" type="submit" id="btnSend">Gửi đăng ký &amp; bình chọn</button></div>
+        <div class="bar"><span><span class="dl">⏰ Hạn chót: hết ngày 20/12/2026</span><br><span class="status" id="sAll"></span></span><button class="btn" type="submit" id="btnSend">Gửi đăng ký &amp; bình chọn</button></div>
       </div>
     </form>
     <datalist id="members"></datalist>
@@ -476,7 +492,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 $("#reel").innerHTML=SCENES.map(s=>`<div class="scene"><time>${s[0]}</time><div class="txt"><h3>${s[1]}</h3><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join("");
 const DRINKS=[["Nước ép (không đường)",["Pineapple","Mango","Watermelon","Apple","Lemon","Orange","Pomelo","Apple Carrot Ginger"]],["Nước suối",["La Vie Still","Evian Still","Perrier Sparkling"]],["Nước ngọt có ga",["Coca Cola","Diet Coke","7-Up","Schweppes Soda","Schweppes Tonic","Schweppes Ginger Ale","Fever-Tree Ginger Beer"]]];
 $("#drinkList").innerHTML=DRINKS.map(([g,items])=>`<p class="dg">${esc(g)}</p><div class="choice">${items.map(d=>`<label><input type="radio" name="drink" value="${esc(d)}"> ${esc(d)}</label>`).join("")}</div>`).join("");
-$("#awCats").innerHTML=CATS.map((c,i)=>`<article class="aw aw${i+1}"><span class="aw-top"><span class="aw-ic" aria-hidden="true">${c.ic}</span><span class="aw-no" aria-hidden="true">0${i+1}</span></span><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải · chọn 1 đến 2 người"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p></article>`).join("");
+$("#awCats").innerHTML=CATS.map((c,i)=>`<article class="aw aw${i+1}"><span class="aw-top"><span class="aw-ic" aria-hidden="true">${c.ic}</span><span class="aw-no" aria-hidden="true">0${i+1}</span></span><span class="pick" aria-hidden="true">${["pick tụi mình! ♡","vote me ✿","thương nè ♡","có idea nè ✦","cứ để em lo ★"][i]}</span><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p></article>`).join("");
 $("#members").innerHTML=MEMBERS.map(m=>`<option value="${esc(m)}">`).join("");
 $("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>
  <div class="row"><div><label for="v_${c.id}">Người thứ nhất <span class="need">bắt buộc</span></label><input type="text" id="v_${c.id}" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div><div><label for="v_${c.id}2">Người thứ hai ${c.pair?'<span class="need">bắt buộc</span>':'<span class="opt">không bắt buộc</span>'}</label><input type="text" id="v_${c.id}2" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div></div>
@@ -603,6 +619,20 @@ if(mine&&mine.name)fill();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll(".pol").forEach((p,k)=>{p.style.transitionDelay=(k%7)*.08+"s";p.querySelector("img").style.transitionDelay=(k%7)*.18+"s";io.observe(p)});
   if(!still)document.querySelectorAll(".scene,.note,.why li,.aw,.how li,.card").forEach(el=>{el.classList.add("rv");io.observe(el)});
+}
+// award cards: tilt, bounce and emoji pops
+{
+  const fine=matchMedia("(hover:hover)").matches,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".aw").forEach((c,i)=>{
+    const ic=CATS[i].ic;
+    const burst=(x,y)=>{if(still)return;for(let k=0;k<9;k++){const p=document.createElement("i");p.className="pf";p.textContent=k%3?ic:"✦";const a=-Math.PI/2+(Math.random()-.5)*2.2,d=70+Math.random()*80;
+      p.style.cssText=`left:${x-11}px;top:${y-11}px;--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;--rt:${((Math.random()-.5)*120).toFixed(0)}deg;color:#ffd98a`;document.body.appendChild(p);setTimeout(()=>p.remove(),1200)}};
+    if(fine&&!still){c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(x*14).toFixed(1)+"deg");c.style.setProperty("--rx",(-y*12).toFixed(1)+"deg")});
+      c.addEventListener("pointerleave",()=>{c.style.setProperty("--ry","0deg");c.style.setProperty("--rx","0deg")});
+      c.addEventListener("pointerenter",()=>{const r=c.querySelector(".aw-ic").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)})}
+    c.addEventListener("click",e=>{c.classList.remove("boing");void c.offsetWidth;c.classList.add("boing");burst(e.clientX,e.clientY);
+      if(!fine){document.querySelectorAll(".aw.tap").forEach(o=>o!==c&&o.classList.remove("tap"));c.classList.toggle("tap")}});
+  });
 }
 }
 </script>
