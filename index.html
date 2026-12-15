@@ -6,7 +6,7 @@
 <title>EB Outing 2026</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT@0,144,900,100;1,144,900,100&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT@0,144,900,100;1,144,600,100;1,144,900,100&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3ead9,#111823);--panel:light-dark(#fffaf0,#1a2433);--ink:light-dark(#1f2a38,#f1e8d7);--soft:light-dark(#5d6673,#aab3c0);
@@ -67,11 +67,11 @@ header h1 .studio small{font-family:Fraunces,Georgia,serif;font-style:italic;fon
 .fr{--l:0;flex:none;display:block;position:relative;width:106px;aspect-ratio:4/3;margin:0 0 10px;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:zoom-in;background:#1f2a38;transition:transform .2s,box-shadow .2s}
 .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;filter:grayscale(calc(1 - var(--l))) sepia(calc(.6 - .6*var(--l))) brightness(calc(.5 + .6*var(--l))) contrast(1.05);transition:filter .15s}
 .fr.dev img{filter:brightness(calc(.85 + .25*var(--l)))}
-.fr em{position:absolute;left:0;right:0;bottom:0;padding:8px 4px 2px;font:15px/1.1 "Patrick Hand",cursive;font-style:normal;color:#fff6e6;text-align:center;background:linear-gradient(#0000,#000a);opacity:calc(.2 + var(--l));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr em{position:absolute;left:0;right:0;bottom:0;padding:8px 4px 2px;font:italic 600 13px/1.1 Fraunces,Georgia,serif;color:#fff6e6;text-align:center;background:linear-gradient(#0000,#000a);opacity:calc(.2 + var(--l));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fr:hover,.fr:focus-visible{transform:scale(1.08);box-shadow:0 0 0 2px #e9c9a5,0 0 24px #ffe9c4aa;z-index:1;outline:0}
 .fr.pop{animation:pop .6s}
 @keyframes pop{40%{transform:scale(1.15);box-shadow:0 0 0 3px #fff3c4,0 0 40px #ffe9c4}}
-.stk{position:absolute;z-index:3;pointer-events:none;font:24px/1.05 "Patrick Hand",cursive;color:#fff6e6;text-align:center;text-shadow:0 0 1px #16263d;white-space:nowrap}
+.stk{position:absolute;z-index:3;pointer-events:none;font:italic 600 21px/1.05 Fraunces,Georgia,serif;color:#fff6e6;text-align:center;text-shadow:0 0 1px #16263d;white-space:nowrap}
 .stk.t{background:#b8733f;padding:4px 12px 6px;border-radius:10px;box-shadow:0 0 0 3px #fff6e6,0 8px 16px #0008}
 .stk.t2{background:#27456b}
 .stk.g{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#fff6e6;color:#c9854c;box-shadow:0 6px 12px #0007;animation:bob 3s ease-in-out infinite}
@@ -84,12 +84,12 @@ header h1 .studio small{font-family:Fraunces,Georgia,serif;font-style:italic;fon
 @keyframes rollH{to{transform:translateX(-50%)}}
 .film-h .stk{top:-2px}
 .devbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px}
-.devc,.lights{font:19px "Patrick Hand",cursive;color:#fff6e6;background:#0c152299;border-radius:999px;padding:6px 16px;margin:0;box-shadow:inset 0 0 0 1.5px #e9c9a566}
+.devc,.lights{font:italic 600 16px Fraunces,Georgia,serif;color:#fff6e6;background:#0c152299;border-radius:999px;padding:6px 16px;margin:0;box-shadow:inset 0 0 0 1.5px #e9c9a566}
 .devc b{color:#ffd98a;font-weight:400}
 .lights{border:0;cursor:pointer;min-height:40px}.lights:hover{background:#e9c9a533}
 header.on .spot{opacity:0}.spot{transition:opacity 1.2s}
 header.on .fr img{filter:none}header.on .fr em{opacity:1}
-.toast{position:fixed;left:50%;bottom:28px;z-index:7;transform:translate(-50%,-20px) rotate(-2deg);opacity:0;pointer-events:none;background:#fff6e6;color:#16263d;font:24px/1.2 "Patrick Hand",cursive;padding:12px 22px;border-radius:14px;box-shadow:0 0 0 3px #b8733f,0 20px 40px #000a;transition:.5s;text-align:center;width:max-content;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:28px;z-index:7;transform:translate(-50%,-20px) rotate(-2deg);opacity:0;pointer-events:none;background:#fff6e6;color:#16263d;font:italic 600 21px/1.2 Fraunces,Georgia,serif;padding:12px 22px;border-radius:14px;box-shadow:0 0 0 3px #b8733f,0 20px 40px #000a;transition:.5s;text-align:center;width:max-content;max-width:90vw}
 .toast.show{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
 .conf{position:absolute;z-index:7;pointer-events:none;font-size:20px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
@@ -266,7 +266,7 @@ footer p{margin:22px 0 0}
 .lb-film::before{top:8px}.lb-film::after{bottom:8px}
 .lb img{display:block;max-width:min(88vw,1040px);max-height:74vh;border-radius:3px;animation:proj .5s ease-out}
 @keyframes proj{0%{opacity:0;filter:brightness(2.2) grayscale(1)}35%{opacity:1}100%{filter:none}}
-.lb figcaption{display:flex;gap:14px;align-items:baseline;font:26px "Patrick Hand",cursive}
+.lb figcaption{display:flex;gap:14px;align-items:baseline;font:italic 600 22px Fraunces,Georgia,serif}
 .lb figcaption small{font:600 13px "Be Vietnam Pro",sans-serif;color:#e9c9a5;letter-spacing:.1em}
 .lb button{position:fixed;border:0;cursor:pointer;width:52px;height:52px;border-radius:50%;background:#fff6e6;color:#16263d;font:700 26px/1 "Be Vietnam Pro",sans-serif;box-shadow:0 8px 20px #0008;display:grid;place-items:center}
 .lb button:hover{background:#e9c9a5}
@@ -285,12 +285,12 @@ footer p{margin:22px 0 0}
 .pol::before{content:"";position:absolute;top:-16px;left:50%;width:12px;height:26px;translate:-50% 0;border-radius:3px;background:linear-gradient(90deg,#8a5a39,#c9854c 50%,#8a5a39);box-shadow:0 2px 4px #0006}
 .pol img{display:block;width:124px;height:124px;object-fit:cover;object-position:50% 35%;background:#2a1a22;filter:sepia(1) brightness(.25) contrast(.8);transition:filter 1.6s ease}
 .pol.in img{filter:none}
-.pol b{display:block;font:400 18px/1.2 "Patrick Hand",cursive;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pol b{display:block;font:italic 600 15px/1.2 Fraunces,Georgia,serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pol:hover,.pol:focus-visible{animation:swing 1.2s ease-in-out;outline:0;box-shadow:0 0 0 3px #e9c9a5,0 18px 30px #000b}
 @keyframes swing{25%{transform:translateY(var(--y,0)) rotate(7deg)}55%{transform:translateY(var(--y,0)) rotate(-5deg)}80%{transform:translateY(var(--y,0)) rotate(2deg)}}
-.hint-h{text-align:center;font:20px "Patrick Hand",cursive;color:#f3ead9bb;margin:10px 0 0}
+.hint-h{text-align:center;font:italic 600 17px Fraunces,Georgia,serif;color:#f3ead9bb;margin:10px 0 0}
 /* doodles + tape + reveal */
-.sec-h .doodle{margin-right:auto}.doodle{font:22px/1.1 "Patrick Hand",cursive;color:var(--caramel);transform:rotate(-4deg);display:inline-block;align-self:center}
+.sec-h .doodle{margin-right:auto}.doodle{font:italic 600 19px/1.1 Fraunces,Georgia,serif;color:var(--caramel);transform:rotate(-4deg);display:inline-block;align-self:center}
 .darkroom .doodle,.join .doodle{color:#ffd98a}
 .note:not(.hot)::after{content:"";position:absolute;top:-11px;left:50%;width:78px;height:22px;translate:-50% 0;rotate:-3deg;background:repeating-linear-gradient(45deg,#e9c9a5cc 0 6px,#f3ead9cc 6px 12px);box-shadow:0 2px 4px #0002}
 .note:nth-child(2)::after{rotate:4deg;background:repeating-linear-gradient(45deg,#9fb8d6cc 0 6px,#f3ead9cc 6px 12px)}
@@ -306,7 +306,7 @@ footer p{margin:22px 0 0}
 .aw:hover .aw-ic{animation:wig .6s ease-in-out infinite;background:#fff4}
 @keyframes wig{0%,100%{transform:rotate(-12deg) scale(1.15)}50%{transform:rotate(12deg) scale(1.15)}}
 .aw:hover .aw-no{color:#fff8;transform:rotate(-8deg) scale(1.15)}.aw-no{transition:.3s}
-.pick{position:absolute;top:58px;right:-6px;z-index:2;font:19px "Patrick Hand",cursive;background:#fff6e6;color:#16263d;padding:2px 12px 3px;border-radius:999px;box-shadow:0 6px 14px #0005;transform:rotate(8deg) scale(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.3,1.8,.5,1);white-space:nowrap;pointer-events:none}
+.pick{position:absolute;top:58px;right:-6px;z-index:2;font:italic 600 16px Fraunces,Georgia,serif;background:#fff6e6;color:#16263d;padding:2px 12px 3px;border-radius:999px;box-shadow:0 6px 14px #0005;transform:rotate(8deg) scale(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.3,1.8,.5,1);white-space:nowrap;pointer-events:none}
 .aw:hover .pick,.aw.tap .pick{transform:rotate(8deg) scale(1)}
 .aw.boing{animation:boing .5s}
 @keyframes boing{30%{transform:scale(.94,1.05)}60%{transform:scale(1.04,.96)}}
