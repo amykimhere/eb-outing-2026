@@ -620,7 +620,7 @@ $("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(
  <div style="margin-top:12px"><label for="e_${c.id}">Dẫn chứng <span class="need">bắt buộc</span></label><input type="text" id="e_${c.id}" maxlength="300" placeholder="${esc(c.ph)}"><p class="exm">Ví dụ: ${esc(c.ex)}</p></div></div>`).join("");
 
 
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyvpdkmX-8f1WjmvkKsWGjOuELjOqF0pf4Lg_qY6Iq47BXpH-k5396W-gKd1wAS-X7ZMg/exec";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzu52F4PnhGnPL1pshdl30iPd93HNcv4LpLPLgAUJRj67g7K0AHLcRcsa9Uco4YaDcb9w/exec";
 const KEY="eb2026-response";
 let mine={};try{mine=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 const canon=x=>{const t=String(x||"").trim().toLowerCase();return MEMBERS.find(m=>m.toLowerCase()===t)||""};
