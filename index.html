@@ -30,6 +30,10 @@ header{background:radial-gradient(120% 90% at 70% 0%,#365c8a 0,var(--denim) 38%,
 .kicker{font-weight:700;color:#e9c9a5;margin:0;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
 header h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(40px,6.6vw,84px);line-height:1.1;margin-top:10px;color:#fff6e6;letter-spacing:-.01em;text-shadow:0 3px 0 #0c1522,0 0 36px #ffe9c466;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.08em .28em;animation:glow 4s ease-in-out infinite}
 header h1 .hl{color:#e9c9a5;font-style:italic}
+header h1 .studio{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:.5em;font-family:Anton,sans-serif;font-weight:400;font-style:normal;font-variation-settings:normal;font-size:.5em;letter-spacing:.22em;text-transform:uppercase;color:#fff6e6;text-shadow:0 2px 0 #0c1522,0 0 24px #ffe9c488;margin-bottom:.1em}
+header h1 .studio small{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;text-transform:none;letter-spacing:0;font-size:.55em;color:#e9c9a5}
+header h1 .studio::before,header h1 .studio::after{content:"";width:1.6em;height:2px;background:linear-gradient(90deg,transparent,#e9c9a5)}
+header h1 .studio::after{transform:scaleX(-1)}
 @keyframes glow{50%{text-shadow:0 3px 0 #0c1522,0 0 60px #ffe9c4aa}}
 /* film reel word */
 .reelw{display:inline-flex;align-items:center;gap:.12em}
@@ -226,8 +230,8 @@ footer p{margin:22px 0 0}
   </svg>
   <div class="wrap">
     <div class="hero">
-      <div class="poster-top"><p class="kicker">🎬 Now showing · EB Outing 2026</p></div>
-      <h1 aria-label="EB: The Highlight Reel"><span aria-hidden="true">EB:</span> <span class="hl" aria-hidden="true">The Highlight</span> <span class="reelw" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#e9c9a5" stroke="#7a4f31" stroke-width="4"/><circle cx="50" cy="50" r="9" fill="#16263d"/><g fill="#16263d"><circle cx="50" cy="24" r="12"/><circle cx="72.5" cy="37" r="12"/><circle cx="72.5" cy="63" r="12"/><circle cx="50" cy="76" r="12"/><circle cx="27.5" cy="63" r="12"/><circle cx="27.5" cy="37" r="12"/></g></svg><span class="film"><b>R</b><b>E</b><b>E</b><b>L</b></span></span></h1>
+      <div class="poster-top"><p class="kicker">🎬 Now showing · 23.12.2026</p></div>
+      <h1 aria-label="EB Outing: The Highlight Reel"><span class="studio" aria-hidden="true">EB Outing <small>presents</small></span><span class="hl" aria-hidden="true">The Highlight</span> <span class="reelw" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#e9c9a5" stroke="#7a4f31" stroke-width="4"/><circle cx="50" cy="50" r="9" fill="#16263d"/><g fill="#16263d"><circle cx="50" cy="24" r="12"/><circle cx="72.5" cy="37" r="12"/><circle cx="72.5" cy="63" r="12"/><circle cx="50" cy="76" r="12"/><circle cx="27.5" cy="63" r="12"/><circle cx="27.5" cy="37" r="12"/></g></svg><span class="film"><b>R</b><b>E</b><b>E</b><b>L</b></span></span></h1>
       <p class="tag">This time, the spotlight is on us.</p>
       <div class="cta">
         <a class="btn" href="#join">🎟️ Đặt vé</a>
