@@ -145,6 +145,7 @@ input[type=text]:focus,select:focus{border-color:var(--caramel)}
 .due small{padding:8px 12px;font-weight:700;font-size:13px;color:#7a4f31;border-right:2px dashed #d6c4a5}
 .due b{padding:4px 14px;font-family:Anton,sans-serif;font-weight:400;font-size:28px;background:var(--caramel);color:#fff}
 .dl{color:var(--soft);font-weight:500;font-size:14px}
+.drinks{border:0;margin:16px 0 0;padding:0;min-width:0}.drinks legend{font-weight:600;font-size:15px;margin-bottom:4px;padding:0}.dg{margin:12px 0 8px;font-size:13px;font-weight:700;color:var(--brown)}
 footer{background:var(--deep);color:#f3ead9aa;font-size:14px;text-align:center;padding:0 0 30px}
 footer p{margin:22px 0 0}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.ticket{transform:rotate(-1.5deg);max-width:520px}}
@@ -254,8 +255,8 @@ footer p{margin:22px 0 0}
           <label><input type="radio" name="attend" value="late"> Có, nhưng tới trễ</label>
           <label><input type="radio" name="attend" value="no"> Tiếc quá, mình bận</label>
         </div>
+        <fieldset class="drinks" id="drinkBox"><legend>Đồ uống bạn chọn <span class="need">bắt buộc</span></legend><div id="drinkList"></div></fieldset>
         <div class="row" style="margin-top:14px">
-          <div><label for="drink">Đồ uống bạn chọn <span class="need">bắt buộc</span></label><input type="text" id="drink" maxlength="80" placeholder="Gõ tên món, vd. Tommy's Margarita"><p class="hint" style="margin:6px 0 0"><a href="https://drive.google.com/file/d/1xDJ8ETsiszji7yESjNd9QjyXsckztzEb/view?usp=sharing" target="_blank" rel="noopener">📖 Xem menu đồ uống The Deck</a> rồi gõ đúng tên món nha</p></div>
           <div><label for="arrive">Nếu tới trễ, khoảng mấy giờ? <span class="opt">không bắt buộc</span></label><input type="text" id="arrive" maxlength="40" placeholder="vd. 17:15"></div>
           <div><label for="diet">Dị ứng, ăn chay <span class="opt">không bắt buộc</span></label><input type="text" id="diet" maxlength="200" placeholder="Không có thì bỏ trống nha"></div>
         </div>
@@ -307,6 +308,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 $("#reel").innerHTML=SCENES.map(s=>`<div class="scene"><time>${s[0]}</time><div><h3>${s[1]}</h3><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join("");
+const DRINKS=[["Nước ép (không đường)",["Pineapple","Mango","Watermelon","Apple","Lemon","Orange","Pomelo","Apple Carrot Ginger"]],["Nước suối",["La Vie Still","Evian Still","Perrier Sparkling"]],["Nước ngọt có ga",["Coca Cola","Diet Coke","7-Up","Schweppes Soda","Schweppes Tonic","Schweppes Ginger Ale","Fever-Tree Ginger Beer"]]];
+$("#drinkList").innerHTML=DRINKS.map(([g,items])=>`<p class="dg">${esc(g)}</p><div class="choice">${items.map(d=>`<label><input type="radio" name="drink" value="${esc(d)}"> ${esc(d)}</label>`).join("")}</div>`).join("");
 $("#awCats").innerHTML=CATS.map(c=>`<article class="aw"><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>${c.ev?`<small class="${c.need?"must":""}">${esc(c.ev)}</small>`:""}</article>`).join("");
 $("#members").innerHTML=MEMBERS.map(m=>`<option value="${esc(m)}">`).join("");
 $("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>
@@ -321,7 +324,7 @@ const canon=x=>{const t=String(x||"").trim().toLowerCase();return MEMBERS.find(m
 function vals(){
   const a=document.querySelector("input[name=attend]:checked");const votes={},evidence={};
   for(const c of CATS){votes[c.id]=$("#v_"+c.id).value.trim();if(c.pair)votes[c.id+"2"]=$("#v_"+c.id+"2").value.trim();if(c.ev)evidence[c.id]=$("#e_"+c.id).value.trim()}
-  return {name:$("#fname").value.trim(),attend:a?a.value:"",drink:$("#drink").value.trim(),arrive:$("#arrive").value.trim(),diet:$("#diet").value.trim(),
+  return {name:$("#fname").value.trim(),attend:a?a.value:"",drink:(document.querySelector("input[name=drink]:checked")||{}).value||"",arrive:$("#arrive").value.trim(),diet:$("#diet").value.trim(),
     informed:$("#ckInfo").checked,dress:$("#ckDress").checked,gift:$("#giftReady").checked,votes,evidence};
 }
 function steps(v){
@@ -334,7 +337,7 @@ function prog(){
 }
 function fill(){
   if(mine.attend){const r=document.querySelector(`input[name=attend][value=${mine.attend}]`);if(r)r.checked=true}
-  if(mine.name)$("#fname").value=mine.name;$("#drink").value=mine.drink||"";$("#diet").value=mine.diet||"";$("#arrive").value=mine.arrive||"";
+  if(mine.name)$("#fname").value=mine.name;for(const r of document.querySelectorAll("input[name=drink]"))r.checked=r.value===mine.drink;$("#diet").value=mine.diet||"";$("#arrive").value=mine.arrive||"";
   $("#ckInfo").checked=!!mine.informed;$("#ckDress").checked=!!mine.dress;$("#giftReady").checked=!!mine.gift;
   const v=mine.votes||{},e=mine.evidence||{};
   for(const c of CATS){$("#v_"+c.id).value=v[c.id]||"";if(c.pair)$("#v_"+c.id+"2").value=v[c.id+"2"]||"";if(c.ev)$("#e_"+c.id).value=e[c.id]||""}
