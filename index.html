@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EB Outing 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ead9,#111823);--panel:light-dark(#fffaf0,#1a2433);--ink:light-dark(#1f2a38,#f1e8d7);--soft:light-dark(#5d6673,#aab3c0);
+--denim:#27456b;--deep:#16263d;--denim2:light-dark(#2f5482,#7fa3d0);--brown:light-dark(#7a4f31,#d3a47c);--caramel:#b8733f;--cream:#f3ead9;
+--red:var(--caramel);--line:light-dark(#e0d2ba,#2a384b);--tint:light-dark(#f6e6d2,#2b2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,"Be Vietnam Pro",sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+/* film sprocket strip */
+.sprocket{height:26px;background:#0c1522;position:relative}
+.sprocket::before{content:"";position:absolute;inset:7px 0;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 0) ,repeating-linear-gradient(90deg,var(--cream) 0 16px,transparent 16px 34px);opacity:.85;border-radius:3px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 16px,transparent 16px 34px);mask:repeating-linear-gradient(90deg,#000 0 16px,transparent 16px 34px)}
+/* hero */
+header{background:radial-gradient(120% 90% at 70% 0%,#365c8a 0,var(--denim) 38%,var(--deep) 100%);color:var(--cream);position:relative;overflow:hidden}
+.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.kicker{font-weight:600;color:#e9c9a5;margin:0 0 14px;font-size:16px}
+header h1{font-size:clamp(52px,8.4vw,104px);color:#fff6e6;text-shadow:0 4px 0 #0c1522,0 0 40px #f3ead955}
+header h1 span{display:block;color:#e9c9a5}
+.tag{font-size:clamp(18px,2.2vw,22px);font-style:italic;margin:18px 0 26px;color:#f3ead9dd}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{appearance:none;border:0;border-radius:999px;padding:13px 22px;min-height:46px;font:700 15px "Be Vietnam Pro",sans-serif;cursor:pointer;background:var(--caramel);color:#fff;text-decoration:none;display:inline-flex;align-items:center;box-shadow:0 6px 0 #7a4f31;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #7a4f31}
+.btn.ghost{background:transparent;color:#fff6e6;box-shadow:inset 0 0 0 2px #f3ead988}
+.btn.ghost:hover{background:#f3ead914}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid #e9c9a5;outline-offset:2px}
+/* ticket */
+.ticket{--n:14px;background:var(--cream);color:#1f2a38;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) 92px;box-shadow:0 26px 50px #0008,0 2px 0 #fff inset;transform:rotate(-3deg);position:relative;
+-webkit-mask:radial-gradient(circle var(--n) at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+mask:radial-gradient(circle var(--n) at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket .main{padding:26px 24px 24px;background:linear-gradient(180deg,#fbf5ea,#efe3cc);border-radius:16px 0 0 16px}
+.ticket .stub{background:linear-gradient(180deg,#8a5a39,#6a4329);color:#f3ead9;display:grid;place-items:center;border-left:3px dashed #f3ead9aa;font-family:Anton;font-size:24px;writing-mode:vertical-rl;letter-spacing:.08em;border-radius:0 16px 16px 0}
+.ticket small{display:block;font-weight:700;color:var(--caramel);font-size:13px;margin-bottom:4px}
+.ticket h2{font-size:30px;color:var(--denim)}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0;font-size:15px;border-top:2px dashed #d6c4a5;padding-top:14px}
+.ticket dt{color:#7a4f31;font-weight:600}.ticket dd{margin:0;font-weight:600}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--cream);box-shadow:0 4px 14px #0003}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.tab{flex:none;color:var(--cream);font:600 15px "Be Vietnam Pro";padding:10px 16px;border-radius:999px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.tab:hover{background:#f3ead91a}
+/* sections */
+section{padding:clamp(40px,6vw,72px) 0}
+section[hidden]{display:none}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.sec-h h2{font-size:clamp(38px,5vw,56px);color:var(--denim2)}
+.sec-h p{margin:0;color:var(--soft);max-width:58ch}
+/* agenda as film strip */
+.reel{background:#0c1522;border-radius:18px;padding:22px 46px;display:grid;gap:14px;position:relative;box-shadow:0 20px 40px #0c152233}
+.reel::before,.reel::after{content:"";position:absolute;top:14px;bottom:14px;width:16px;background:repeating-linear-gradient(180deg,var(--cream) 0 14px,transparent 14px 30px);opacity:.8;border-radius:3px}
+.reel::before{left:15px}.reel::after{right:15px}
+.scene{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--panel);border-radius:10px;overflow:hidden}
+.scene time{background:linear-gradient(160deg,var(--denim),var(--deep));color:#fff6e6;font-family:Anton;font-size:28px;display:grid;place-items:center;position:relative}
+.scene div{padding:16px 22px}
+.scene h3{font-size:26px;color:var(--brown)}
+.scene b{display:block;margin-top:6px;color:var(--denim2)}
+.scene p{margin:2px 0 0;color:var(--soft)}
+.scene:nth-child(odd) time{background:linear-gradient(160deg,#8a5a39,#5e3b24)}
+/* notes as small tickets */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.note{background:var(--panel);border-radius:14px;padding:20px 20px 18px;border:2px dashed var(--line);position:relative}
+.note h3{font-size:22px;color:var(--brown);margin-bottom:8px}
+.note p{margin:0}
+.note a{color:var(--denim2);font-weight:700}
+.swatch{display:flex;gap:10px;margin-top:12px}
+.swatch span{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+.closing{text-align:center;font-family:Anton;font-size:clamp(24px,3.4vw,34px);color:var(--brown);margin:44px 0 0;line-height:1.2}
+/* join band */
+.join{background:radial-gradient(100% 60% at 50% 0%,#2f5482 0,var(--denim) 45%,var(--deep) 100%);color:var(--cream);margin:0 calc(50% - 50vw);padding-left:max(20px,calc(50vw - 570px));padding-right:max(20px,calc(50vw - 570px))}
+.join .sec-h h2{color:#fff6e6}.join .sec-h p{color:#f3ead9cc}
+form{display:grid;gap:18px}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 14px 30px #0c152240}
+.card h3{font-size:26px;color:var(--denim2);margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin:2px 0 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input[type=text]:focus,select:focus{border-color:var(--caramel)}
+.choice{display:flex;flex-wrap:wrap;gap:10px}
+.choice label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;min-height:46px;background:var(--bg)}
+.choice input,.checks input{accent-color:var(--caramel);width:20px;height:20px}
+.choice label:has(input:checked),.checks label:has(input:checked){border-color:var(--caramel);background:var(--tint)}
+.need{color:var(--caramel);font-weight:700;font-size:13px}
+.opt{color:var(--soft);font-weight:500;font-size:13px}
+.cat{border-top:2px dashed var(--line);padding-top:16px;margin-top:16px}
+.cat:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.cat h4{margin:0;font-size:17px;color:var(--brown)}
+.cat p{margin:2px 0 10px;color:var(--soft);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.status{font-weight:600}
+.status.err{color:light-dark(#b23a22,#ff9c86)}
+.status.ok{color:light-dark(#2f7a4b,#7fd39d)}
+.banner{background:var(--tint);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px}
+.num{width:56px;height:52px;border-radius:8px;background:repeating-linear-gradient(-45deg,#1f2a38 0 8px,#f3ead9 8px 16px) top/100% 12px no-repeat,#1f2a38;color:#f3ead9;font-family:Anton;font-size:24px;display:grid;place-items:end center;padding-bottom:4px}
+.checks{display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin:0;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.checks input{flex:none;margin-top:2px}
+.submit{position:sticky;bottom:12px;background:var(--panel);color:var(--ink);border-radius:18px;padding:16px 20px;box-shadow:0 10px 30px #0006}
+.meter{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--caramel),#e9c9a5);transition:width .3s}
+.next{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:4px 16px;margin:40px auto 0;max-width:640px;padding:16px 18px 16px 24px;border-radius:999px;background:var(--deep);color:var(--cream);text-decoration:none;box-shadow:0 10px 24px #0c152233}
+.next span{grid-column:1;font-size:13px;color:#e9c9a5;font-weight:600}
+.next b{grid-column:1;font-size:17px}
+.next i{grid-column:2;grid-row:1/3;width:52px;height:52px;border-radius:50%;background:var(--caramel);display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700}
+.next:hover i{transform:translateY(3px)}.next i{transition:transform .2s}
+.next:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.join .next{display:none}
+#awards{border-top:2px dashed var(--line)}
+.aw-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.aw-lead p{margin:0 0 12px;max-width:62ch}
+.big-p{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--ink);font-weight:500}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why li{background:var(--panel);border-radius:14px;padding:14px 18px;border-left:6px solid var(--caramel)}
+.why b{display:block;color:var(--brown);font-size:16px}.why span{color:var(--soft);font-size:15px}
+.sub{font-size:clamp(26px,3vw,34px);color:var(--brown);margin:44px 0 16px}
+.aw-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.aw{background:linear-gradient(180deg,var(--denim),var(--deep));color:var(--cream);border-radius:16px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.aw::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#f3ead933,transparent 70%)}
+.aw em{font-style:normal;font-size:13px;font-weight:700;color:#e9c9a5}
+.aw h4{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1.1;color:#fff6e6}
+.aw p{margin:0;font-size:14px;color:#f3ead9cc;flex:1}
+.aw small{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:#f3ead91f}
+.aw small.must{background:var(--caramel);color:#fff}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:h}
+.how li{counter-increment:h;background:var(--panel);border-radius:14px;padding:18px;position:relative}
+.how li::before{content:counter(h);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--cream);font-family:Anton;font-size:19px;margin-bottom:10px}
+.how b{display:block;color:var(--denim2);font-size:16px}.how span{color:var(--soft);font-size:15px}
+.rule{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--tint);font-weight:500}
+.hint a{color:var(--denim2);font-weight:700}
+@media(max-width:820px){.aw-intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.next{border-radius:20px}.next b{font-size:16px}}
+.due{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:0;background:var(--cream);color:#1f2a38;border-radius:10px;overflow:hidden;box-shadow:0 8px 20px #0c152255;transform:rotate(2deg)}
+.due small{padding:8px 12px;font-weight:700;font-size:13px;color:#7a4f31;border-right:2px dashed #d6c4a5}
+.due b{padding:4px 14px;font-family:Anton,sans-serif;font-weight:400;font-size:28px;background:var(--caramel);color:#fff}
+.dl{color:var(--soft);font-weight:500;font-size:14px}
+footer{background:var(--deep);color:#f3ead9aa;font-size:14px;text-align:center;padding:0 0 30px}
+footer p{margin:22px 0 0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.ticket{transform:rotate(-1.5deg);max-width:520px}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:10px}.num{width:46px;height:44px;font-size:20px}.reel{padding:16px 34px}.reel::before{left:10px}.reel::after{right:10px}.reel::before,.reel::after{width:12px}.scene{grid-template-columns:76px minmax(0,1fr)}.scene time{font-size:21px}.scene div{padding:12px 14px}.scene h3{font-size:21px}.card{padding:18px}.ticket{grid-template-columns:minmax(0,1fr) 64px}.ticket .stub{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="sprocket" aria-hidden="true"></div>
+  <svg class="beams" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ead9" stop-opacity=".32"/><stop offset="1" stop-color="#f3ead9" stop-opacity="0"/></linearGradient></defs>
+    <path d="M180 -20 L40 760 L520 760 Z" fill="url(#bm)"/><path d="M1020 -20 L700 760 L1180 760 Z" fill="url(#bm)"/>
+    <circle cx="180" cy="-20" r="46" fill="#f3ead9" opacity=".5"/><circle cx="1020" cy="-20" r="46" fill="#f3ead9" opacity=".5"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">🎬 Now showing · EB Outing 2026</p>
+        <h1>EB:<span>The Highlight Reel</span></h1>
+        <p class="tag">This time, the spotlight is on us.</p>
+        <div class="cta">
+          <a class="btn" href="#info">Bắt đầu xem phim</a>
+          <a class="btn ghost" href="#join">Đã nắm rồi, vote luôn</a>
+        </div>
+      </div>
+      <div class="ticket" role="img" aria-label="Vé: Thứ Tư 23/12/2026, 16:30 đến 20:00, The Deck Saigon">
+        <div class="main">
+          <small>Admit one · Premiere</small>
+          <h2>Starring: All of EB members</h2>
+          <dl>
+            <dt>Ngày</dt><dd>Thứ Tư, 23.12.2026</dd>
+            <dt>Giờ chiếu</dt><dd>16:30 - 20:00</dd>
+            <dt>Rạp</dt><dd>The Deck Saigon, 38 Nguyễn Ư Dĩ, An Khánh</dd>
+            <dt>Dress code</dt><dd>Kem · Nâu · Xanh denim</dd>
+          </dl>
+        </div>
+        <div class="stub">EB 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="sprocket" aria-hidden="true"></div>
+</header>
+
+<nav class="tabs" aria-label="Các mục"><div class="wrap">
+  <a class="tab" href="#info">🎬 Lịch chiếu</a>
+  <a class="tab" href="#awards">🏆 Trao giải</a>
+  <a class="tab" href="#join">🎟️ Đặt vé</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="info">
+    <div class="sec-h"><h2>🎬 Lịch chiếu</h2><p>Thứ Tư 23.12.2026 · 16:30 - 20:00 · The Deck Saigon</p></div>
+    <div class="reel" id="reel"></div>
+    <div class="notes">
+      <div class="note"><h3>👗 Dress code đoàn phim</h3><p>Kem · Nâu · Xanh denim. Lên đồ gọn gàng, thoải mái để đón gió sông là auto ăn ảnh.</p><div class="swatch" aria-hidden="true"><span style="background:#efe3cc"></span><span style="background:#7a5136"></span><span style="background:#3d6390"></span></div></div>
+      <div class="note"><h3>📍 Địa điểm</h3><p>The Deck Saigon, 38 Nguyễn Ư Dĩ, An Khánh, TP.HCM.</p><p style="margin-top:8px"><a href="https://maps.app.goo.gl/B1v2giuaUNMmNZNk8">Mở Google Maps</a></p></div>
+      <div class="note"><h3>🎤 Pro-tip</h3><p>Tập nhẩm trước vài câu phát biểu ngắn trước gương, biết đâu tối đó tên mình lại vang lên.</p></div>
+      <div class="note"><h3>🎁 Đạo cụ bắt buộc</h3><p>Mỗi người mang theo 1 món quà nhỏ (100.000 - 200.000đ), gói kín và không ghi danh tính. Tới giờ Gift Swap thì bốc số nhận quà.</p></div>
+    </div>
+    <p class="closing">No spoilers. Just good company and a few plot twists.</p>
+    <a class="next" href="#awards"><span>Cảnh tiếp theo · 🏆 Trao giải</span><b>EB Awards là gì và vì sao cần bạn vote</b><i aria-hidden="true">↓</i></a>
+  </section>
+
+  <section id="awards">
+    <div class="sec-h"><h2>🏆 Trao giải</h2><p>EB Awards 2026 · Mở phong thư lúc 19:00</p></div>
+    <div class="aw-intro">
+      <div class="aw-lead">
+        <p class="big-p">Một năm chạy deadline cùng nhau, chắc ai cũng từng được đồng đội "cứu" ít nhất một lần 🫶</p>
+        <p class="big-p">EB Awards là dịp để mình nói cảm ơn nhau theo cách vui nhất: tự tay vote cho những bạn đã làm năm 2026 của EB thêm xịn.</p>
+        <p>Không giám khảo, không KPI, chỉ có phiếu bầu của cả nhà.</p>
+      </div>
+      <ul class="why">
+        <li><b>Ghi nhận nhau</b><span>Việc to hay việc nhỏ âm thầm đều đáng được gọi tên</span></li>
+        <li><b>Cả nhà cùng chọn</b><span>Ai cũng được vote, ai cũng có thể lên nhận giải</span></li>
+        <li><b>Hồi hộp xíu</b><span>19:00 mới mở phong thư, trước đó tuyệt đối no spoil</span></li>
+      </ul>
+    </div>
+
+    <h3 class="sub">5 hạng mục năm nay</h3>
+    <div class="aw-cats" id="awCats"></div>
+
+    <h3 class="sub">Cách bình chọn</h3>
+    <ol class="how">
+      <li><b>Đọc 5 hạng mục</b><span>Nghĩ xem năm nay ai hợp với từng vai nhất</span></li>
+      <li><b>Chọn 1 người mỗi hạng mục</b><span>Riêng Cặp đôi màn ảnh chọn 1 cặp, không tự vote cho mình</span></li>
+      <li><b>Ghi dẫn chứng</b><span>Bắt buộc ở hạng mục có ghi chú, các mục khác ghi thêm càng tốt</span></li>
+      <li><b>Gửi trước 20/12</b><span>Bấm gửi trước hạn chót là xong</span></li>
+    </ol>
+    <p class="rule">Mỗi người nhận tối đa 1 giải. Nếu người dẫn đầu đã có giải ở hạng mục trước, giải chuyển cho người có phiếu cao tiếp theo.</p>
+    <a class="next" href="#join"><span>Cảnh tiếp theo · 🎟️ Đặt vé</span><b>Đăng ký tham dự và bỏ phiếu EB Voting</b><i aria-hidden="true">↓</i></a>
+  </section>
+
+  <section id="join" class="join">
+    <div class="sec-h"><h2>🎟️ Đặt vé</h2><span class="due"><small>Hạn chót</small><b>20.12</b></span></div>
+    <form id="fAll" novalidate>
+      <div class="card step"><span class="num">1</span><div>
+        <h3>Domain của bạn</h3>
+        <div class="row"><div><label for="fname">Gõ domain để chọn từ danh sách</label><input type="text" id="fname" maxlength="60" list="members" autocomplete="off" placeholder="vd. QuanHLM"></div></div>
+      </div></div>
+
+      <div class="card step"><span class="num">2</span><div>
+        <h3>Xác nhận tham dự</h3>
+        <div class="choice">
+          <label><input type="radio" name="attend" value="yes"> Có, mình sẽ có mặt</label>
+          <label><input type="radio" name="attend" value="late"> Có, nhưng tới trễ</label>
+          <label><input type="radio" name="attend" value="no"> Tiếc quá, mình bận</label>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div><label for="drink">Đồ uống bạn chọn <span class="need">bắt buộc</span></label><input type="text" id="drink" maxlength="80" placeholder="Gõ tên món, vd. Tommy's Margarita"><p class="hint" style="margin:6px 0 0"><a href="https://drive.google.com/file/d/1xDJ8ETsiszji7yESjNd9QjyXsckztzEb/view?usp=sharing" target="_blank" rel="noopener">📖 Xem menu đồ uống The Deck</a> rồi gõ đúng tên món nha</p></div>
+          <div><label for="arrive">Nếu tới trễ, khoảng mấy giờ? <span class="opt">không bắt buộc</span></label><input type="text" id="arrive" maxlength="40" placeholder="vd. 17:15"></div>
+          <div><label for="diet">Dị ứng, ăn chay <span class="opt">không bắt buộc</span></label><input type="text" id="diet" maxlength="200" placeholder="Không có thì bỏ trống nha"></div>
+        </div>
+      </div></div>
+
+      <div class="card step"><span class="num">3</span><div>
+        <h3>Đã nắm rõ thông tin</h3>
+        <p class="hint">Tick để BTC biết bạn đã đọc phần Lịch chiếu phía trên.</p>
+        <div class="checks">
+          <label><input type="checkbox" id="ckInfo"> Mình đã nắm rõ thời gian, địa điểm và agenda</label>
+          <label><input type="checkbox" id="ckDress"> Mình sẽ lên đồ theo dress code kem, nâu, xanh denim</label>
+          <label><input type="checkbox" id="giftReady"> Mình sẽ mang 1 món quà nhỏ 100.000 - 200.000đ, gói kín, không ghi tên</label>
+        </div>
+      </div></div>
+
+      <div class="card step"><span class="num">4</span><div>
+        <h3>EB Voting 2026</h3>
+        <p class="hint">Mỗi hạng mục chọn 1 người (riêng Cặp đôi màn ảnh chọn 1 cặp), không tự vote cho mình. Cần xem lại tiêu chí thì kéo lên <a href="#awards">phần Trao giải</a>.</p>
+        <div id="cats"></div>
+      </div></div>
+
+      <div class="submit">
+        <div class="meter"><i id="meter"></i></div>
+        <div class="bar"><span><span class="dl">⏰ Hạn chót 20/12/2026</span><br><span class="status" id="sAll"></span></span><button class="btn" type="submit" id="btnSend">Gửi đăng ký &amp; bình chọn</button></div>
+      </div>
+    </form>
+    <datalist id="members"></datalist>
+  </section>
+
+</main>
+<footer><div class="sprocket" aria-hidden="true"></div><p>EB Outing Organizing Team · 23.12.2026</p></footer>
+
+<script>
+{
+const SCENES=[
+ ["16:30","🎬 Call Time & Golden Hour","Mở cửa phim trường","Check-in, săn ảnh cùng hoàng hôn và bắt cặp cùng bạn diễn mới"],
+ ["17:30","🥂 Cheers & Dinner","Khởi chiếu EB Highlight Reel","Cụng ly, ăn tối no nê và chơi game say mê"],
+ ["19:00","🏆 Award Night","Bật đèn spotlight","Mở phong thư EB Awards"],
+ ["19:30","🎁 Gift Swap","Cú twist","Đêm giáng sinh, rinh quà xinh iu"],
+ ["20:00","🎞️ 2026, Wrapped!","Đóng máy mùa phim 2026","Chụp ảnh kỷ niệm cả đoàn và tan ca!"]];
+const CATS=[
+ {id:"duo",n:"Cặp đôi màn ảnh của năm",d:"Bộ đôi ăn ý nhất năm 2026: phối hợp nhịp nhàng, nhìn nhau là hiểu, cùng nhau đưa nhiều dự án về đích.",ev:"Nên ghi: dự án chung",need:false,pair:true},
+ {id:"mc",n:"MC khuấy động phim trường",d:"Người mang năng lượng cho cả team: luôn có trò vui, câu đùa và khiến không khí làm việc bớt căng.",ev:"",need:false},
+ {id:"stunt",n:"Diễn viên đóng thế quốc dân",d:"Người sẵn sàng nhảy vào hỗ trợ khi team cần, kể cả việc ngoài phần mình phụ trách.",ev:"Nên ghi: 1 lần hỗ trợ",need:false},
+ {id:"writer",n:"Biên kịch bộ não vàng",d:"Người có ý tưởng mới được áp dụng thật và tạo khác biệt cho chương trình, nội dung của EB.",ev:"Cần ghi: ý tưởng nào, dùng ở đâu",need:true},
+ {id:"crew",n:"Không lên hình nhưng thiếu là toang",d:"Người âm thầm lo vận hành, hậu cần, giấy tờ phía sau dự án của mình, để mọi thứ chạy trơn tru.",ev:"Nên ghi: việc hậu trường nào",need:false}];
+const MEMBERS=["AnhBQ", "BinhNTC", "ChauLNB2", "DaNTL3", "DungNTT3", "HoaiDT2", "HuyNN9", "KhangPCB", "LinhNH8", "LinhNH9", "MaiLN3", "NgocNB6", "NgocNPB", "NhiLNY", "QuanHLM", "ThoaNTK4", "ToanLM", "TrinhMT", "TuyetNHN"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("#reel").innerHTML=SCENES.map(s=>`<div class="scene"><time>${s[0]}</time><div><h3>${s[1]}</h3><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join("");
+$("#awCats").innerHTML=CATS.map(c=>`<article class="aw"><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>${c.ev?`<small class="${c.need?"must":""}">${esc(c.ev)}</small>`:""}</article>`).join("");
+$("#members").innerHTML=MEMBERS.map(m=>`<option value="${esc(m)}">`).join("");
+$("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>
+ <div class="row">${c.pair?`<div><label for="v_${c.id}">Người thứ nhất</label><input type="text" id="v_${c.id}" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div><div><label for="v_${c.id}2">Người thứ hai</label><input type="text" id="v_${c.id}2" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div>`:`<div><label for="v_${c.id}">Bạn chọn</label><input type="text" id="v_${c.id}" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div>`}
+ ${c.ev?`<div><label for="e_${c.id}">Dẫn chứng ${c.need?'<span class="need">bắt buộc</span>':'<span class="opt">không bắt buộc</span>'}</label><input type="text" id="e_${c.id}" maxlength="200" placeholder="${esc(c.ev.replace(/^(Cần|Nên) ghi: /,''))}"></div>`:""}</div></div>`).join("");
+
+
+const SCRIPT_URL="__SCRIPT_URL__";
+const KEY="eb2026-response";
+let mine={};try{mine=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const canon=x=>{const t=String(x||"").trim().toLowerCase();return MEMBERS.find(m=>m.toLowerCase()===t)||""};
+function vals(){
+  const a=document.querySelector("input[name=attend]:checked");const votes={},evidence={};
+  for(const c of CATS){votes[c.id]=$("#v_"+c.id).value.trim();if(c.pair)votes[c.id+"2"]=$("#v_"+c.id+"2").value.trim();if(c.ev)evidence[c.id]=$("#e_"+c.id).value.trim()}
+  return {name:$("#fname").value.trim(),attend:a?a.value:"",drink:$("#drink").value.trim(),arrive:$("#arrive").value.trim(),diet:$("#diet").value.trim(),
+    informed:$("#ckInfo").checked,dress:$("#ckDress").checked,gift:$("#giftReady").checked,votes,evidence};
+}
+function steps(v){
+  const voted=CATS.every(c=>v.votes[c.id]&&(!c.pair||v.votes[c.id+"2"])&&(!c.need||v.evidence[c.id]));
+  return [["Domain",!!v.name],["Tham dự",!!v.attend],["Nắm thông tin",v.informed&&v.dress&&v.gift],["EB Voting",voted]];
+}
+function prog(){
+  const s=steps(vals());const n=s.filter(x=>x[1]).length;
+  $("#meter").style.width=(n/s.length*100)+"%";
+}
+function fill(){
+  if(mine.attend){const r=document.querySelector(`input[name=attend][value=${mine.attend}]`);if(r)r.checked=true}
+  if(mine.name)$("#fname").value=mine.name;$("#drink").value=mine.drink||"";$("#diet").value=mine.diet||"";$("#arrive").value=mine.arrive||"";
+  $("#ckInfo").checked=!!mine.informed;$("#ckDress").checked=!!mine.dress;$("#giftReady").checked=!!mine.gift;
+  const v=mine.votes||{},e=mine.evidence||{};
+  for(const c of CATS){$("#v_"+c.id).value=v[c.id]||"";if(c.pair)$("#v_"+c.id+"2").value=v[c.id+"2"]||"";if(c.ev)$("#e_"+c.id).value=e[c.id]||""}
+  prog();
+}
+$("#fAll").addEventListener("input",prog);$("#fAll").addEventListener("change",prog);
+prog();
+let saving=false;
+$("#fAll").addEventListener("submit",async e=>{e.preventDefault();const s=$("#sAll");s.className="status";
+  const v=vals();const miss=[];
+  if(!v.name)miss.push("Domain của bạn");if(!v.attend)miss.push("Xác nhận tham dự");
+  if(!(v.informed&&v.dress&&v.gift))miss.push("3 ô Đã nắm rõ thông tin");
+  const going=v.attend!=="no";
+  if(going&&v.attend&&!v.drink)miss.push("Đồ uống");
+  if(going)for(const c of CATS)if(!v.votes[c.id]||(c.pair&&!v.votes[c.id+"2"])||(c.need&&!v.evidence[c.id]))miss.push(c.n);
+  if(miss.length){s.classList.add("err");s.textContent="Còn thiếu: "+miss.join(", ");return}
+  const d1=String(v.votes.duo||"").trim().toLowerCase(),d2=String(v.votes.duo2||"").trim().toLowerCase();
+  if(going&&d1&&d2&&d1===d2){s.classList.add("err");s.textContent="Cặp đôi màn ảnh cần 2 domain khác nhau nha, bạn chọn lại người thứ hai giúp BTC.";$("#v_duo2").focus();return}
+  const own=canon(v.name);
+  if(!own){s.classList.add("err");s.textContent="Domain của bạn chưa có trong danh sách 19 người, bạn chọn lại từ gợi ý nha.";$("#fname").focus();return}
+  v.name=own;
+  if(going){
+    const bad=[];let self=false;
+    for(const c of CATS)for(const k of c.pair?[c.id,c.id+"2"]:[c.id]){const m=canon(v.votes[k]);if(!m)bad.push(c.n);else{v.votes[k]=m;if(m===own)self=true}}
+    if(bad.length){s.classList.add("err");s.textContent="Domain chưa đúng ở: "+[...new Set(bad)].join(", ")+". Bạn chọn từ gợi ý nha.";return}
+    if(self){s.classList.add("err");s.textContent="Không tự vote cho mình nha, bạn chọn người khác giúp BTC.";return}
+  }
+  if(saving)return;saving=true;s.textContent="Đang gửi...";
+  const next={...v,updatedAt:Date.now()};
+  try{
+    const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
+    const j=await r.json().catch(()=>({ok:r.ok}));
+    if(!j.ok)throw new Error(j.error||"fail");
+    mine=next;try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){}
+    s.classList.add("ok");s.textContent="✓ Đã gửi, hẹn gặp bạn ở phim trường!";
+  }
+  catch(err){s.classList.add("err");s.textContent="Gửi chưa được, bạn kiểm tra mạng rồi thử lại giúp BTC nha."}
+  finally{saving=false}
+});
+
+if(mine&&mine.name)fill();
+}
+</script>
+</body>
+</html>
