@@ -176,7 +176,7 @@ form{display:grid;gap:18px}
 .hint{color:var(--soft);font-size:14px;margin:2px 0 12px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
-input[type=text],select,textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input[type=text],select,textarea{width:100%;resize:vertical;font:16px "Be Vietnam Pro",sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 input[type=text]:focus,select:focus{border-color:var(--caramel)}
 .choice{display:flex;flex-wrap:wrap;gap:10px}
 .choice label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;min-height:46px;background:var(--bg)}
@@ -556,6 +556,13 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
         <div id="cats"></div>
       </div></div>
 
+      <div class="card step" id="profile"><span class="num">5</span><div>
+        <h3>Hồ sơ diễn viên (bí mật đêm 23/12)</h3>
+        <p class="hint">Bật mí nhanh 2 điều nho nhỏ về bạn để đêm EB Highlight Reel thêm nhiều cú twist nha (giữ kín tới giờ G!)</p>
+        <div class="cat"><label for="q_fun">1. Một điều thú vị về bạn ngoài giờ làm mà không phải ai trong EB cũng biết? <span class="need">bắt buộc</span></label><textarea id="q_fun" rows="2" maxlength="400" placeholder="1-2 câu thôi nha"></textarea><p class="exm">Gợi ý 1-2 câu: sở thích trái ngược với hình ảnh đi làm, việc làm thêm đầu tiên, tài lẻ/món tủ, nguyên tắc ăn uống đặc trưng, hoặc một nỗi sợ vô hại dễ thương.</p></div>
+        <div class="cat"><label for="q_twist">2. Một cú "plot twist" bất ngờ hoặc kỷ niệm hài hước của bạn trong năm 2026? <span class="need">bắt buộc</span></label><textarea id="q_twist" rows="2" maxlength="400" placeholder="1-2 câu thôi nha"></textarea><p class="exm">Gợi ý 1-2 câu: một cột mốc bất ngờ như được cầu hôn/quyết định ngoài kế hoạch, tự nhiên mê một môn trước giờ chưa từng nghĩ tới</p></div>
+      </div></div>
+
       <div class="submit">
         <div class="meter"><i id="meter"></i></div>
         <div class="bar"><span><span class="dl">⏰ Hạn chót: hết ngày 20/12/2026</span><br><span class="status" id="sAll"></span></span><button class="btn" type="submit" id="btnSend">Gửi đăng ký &amp; bình chọn</button></div>
@@ -620,11 +627,11 @@ function vals(){
   const a=document.querySelector("input[name=attend]:checked");const votes={},evidence={};
   for(const c of CATS){votes[c.id]=$("#v_"+c.id).value.trim();votes[c.id+"2"]=$("#v_"+c.id+"2").value.trim();evidence[c.id]=$("#e_"+c.id).value.trim()}
   return {name:$("#fname").value.trim(),attend:a?a.value:"",drink:(document.querySelector("input[name=drink]:checked")||{}).value||"",arrive:$("#arrive").value.trim(),diet:$("#diet").value.trim(),
-    informed:$("#ckInfo").checked,dress:$("#ckDress").checked,gift:$("#giftReady").checked,votes,evidence};
+    informed:$("#ckInfo").checked,dress:$("#ckDress").checked,gift:$("#giftReady").checked,votes,evidence,profile:{fun:$("#q_fun").value.trim(),twist:$("#q_twist").value.trim()}};
 }
 function steps(v){
   const voted=CATS.every(c=>v.votes[c.id]&&(!c.pair||v.votes[c.id+"2"])&&v.evidence[c.id]);
-  return [["Domain",!!v.name],["Tham dự",!!v.attend],["Nắm thông tin",v.informed&&v.dress&&v.gift],["EB Voting",voted]];
+  return [["Domain",!!v.name],["Tham dự",!!v.attend],["Nắm thông tin",v.informed&&v.dress&&v.gift],["EB Voting",voted],["Hồ sơ diễn viên",!!(v.profile.fun&&v.profile.twist)]];
 }
 function prog(){
   const s=steps(vals());const n=s.filter(x=>x[1]).length;
@@ -636,6 +643,7 @@ function fill(){
   $("#ckInfo").checked=!!mine.informed;$("#ckDress").checked=!!mine.dress;$("#giftReady").checked=!!mine.gift;
   const v=mine.votes||{},e=mine.evidence||{};
   for(const c of CATS){$("#v_"+c.id).value=v[c.id]||"";$("#v_"+c.id+"2").value=v[c.id+"2"]||"";$("#e_"+c.id).value=e[c.id]||""}
+  const pf=mine.profile||{};$("#q_fun").value=pf.fun||"";$("#q_twist").value=pf.twist||"";
   prog();
 }
 $("#fAll").addEventListener("input",prog);$("#fAll").addEventListener("change",prog);
@@ -648,6 +656,7 @@ $("#fAll").addEventListener("submit",async e=>{e.preventDefault();const s=$("#sA
   const going=v.attend!=="no";
   if(going&&v.attend&&!v.drink)miss.push("Đồ uống");
   if(going)for(const c of CATS)if(!v.votes[c.id]||(c.pair&&!v.votes[c.id+"2"])||!v.evidence[c.id])miss.push(c.n);
+  if(going&&!v.profile.fun)miss.push("Hồ sơ diễn viên: câu 1");if(going&&!v.profile.twist)miss.push("Hồ sơ diễn viên: câu 2");
   if(miss.length){s.classList.add("err");s.textContent="Còn thiếu: "+miss.join(", ");return}
   if(going)for(const c of CATS){const d1=String(v.votes[c.id]||"").trim().toLowerCase(),d2=String(v.votes[c.id+"2"]||"").trim().toLowerCase();
     if(d1&&d2&&d1===d2){s.classList.add("err");s.textContent=c.n+" cần 2 domain khác nhau nha, bạn chọn lại người thứ hai giúp BTC.";$("#v_"+c.id+"2").focus();return}}

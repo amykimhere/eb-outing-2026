@@ -35,7 +35,7 @@ function doPost(e) {
     if (!domain) return out({ ok: false, error: 'domain' });
     if (!ATTEND[d.attend]) return out({ ok: false, error: 'attend' });
 
-    const v = d.votes || {}, ev = d.evidence || {};
+    const v = d.votes || {}, ev = d.evidence || {}, pf = d.profile || {};
     const pick = (k, sep) => [...new Set([canon(v[k]), canon(v[k + '2'])].filter(Boolean))].sort((a, b) => a.localeCompare(b)).join(sep || ', ');
     const duo = pick('duo', ' & ');
     const tick = b => (b ? '✓' : '');
@@ -45,7 +45,8 @@ function doPost(e) {
       domain, ATTEND[d.attend], txt(d.arrive, 40), txt(d.drink, 80), txt(d.diet, 200),
       tick(d.informed), tick(d.dress), tick(d.gift),
       duo, txt(ev.duo), pick('team'), txt(ev.team), pick('heart'), txt(ev.heart),
-      pick('writer'), txt(ev.writer), pick('trust'), txt(ev.trust), when
+      pick('writer'), txt(ev.writer), pick('trust'), txt(ev.trust), when,
+      txt(pf.fun, 400), txt(pf.twist, 400)
     ];
 
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
