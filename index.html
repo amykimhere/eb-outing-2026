@@ -516,7 +516,7 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
       <li><b>Hạn chót hết ngày 20/12</b><span>Gửi muộn nhất trong ngày 20/12 là được nha</span></li>
     </ol>
     <p class="rule">Mỗi người nhận tối đa 1 giải. Nếu người dẫn đầu đã có giải ở hạng mục trước, giải chuyển cho người có phiếu cao tiếp theo. Hòa phiếu thì BTC ưu tiên người có dẫn chứng cụ thể hơn.</p>
-    <a class="next" href="#join"><span>Cảnh tiếp theo · 🎟️ Đặt vé</span><b>Đăng ký tham dự và bỏ phiếu EB Voting</b><i aria-hidden="true">↓</i></a>
+    <a class="next" href="#join"><span>Cảnh tiếp theo · 🎟️ Đặt vé</span><b>Đăng ký tham dự và đề cử EB Awards 2026</b><i aria-hidden="true">↓</i></a>
   </section>
 
   <section id="join" class="join">
@@ -552,7 +552,7 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
       </div></div>
 
       <div class="card step" id="vote"><span class="num">4</span><div>
-        <h3>EB Voting 2026</h3>
+        <h3>Đề cử EB Awards 2026</h3>
         <p class="hint">Mỗi hạng mục chọn 1 đến 2 người (riêng Cặp đôi màn ảnh chọn đủ 1 cặp), không tự vote cho mình. Dẫn chứng bắt buộc ở cả 5 hạng mục. Cần xem lại tiêu chí thì kéo lên <a href="#awards">phần Đề cử</a>.</p>
         <div id="cats"></div>
       </div></div>
@@ -632,7 +632,7 @@ function vals(){
 }
 function steps(v){
   const voted=CATS.every(c=>v.votes[c.id]&&(!c.pair||v.votes[c.id+"2"])&&v.evidence[c.id]);
-  return [["Domain",!!v.name],["Tham dự",!!v.attend],["Nắm thông tin",v.informed&&v.dress&&v.gift],["EB Voting",voted],["Hồ sơ diễn viên",!!(v.profile.fun&&v.profile.twist)]];
+  return [["Domain",!!v.name],["Tham dự",!!v.attend],["Nắm thông tin",v.informed&&v.dress&&v.gift],["Đề cử EB Awards",voted],["Hồ sơ diễn viên",!!(v.profile.fun&&v.profile.twist)]];
 }
 function prog(){
   const s=steps(vals());const n=s.filter(x=>x[1]).length;
