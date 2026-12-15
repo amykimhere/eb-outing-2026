@@ -151,6 +151,17 @@ input[type=text]:focus,select:focus{border-color:var(--caramel)}
 .aw p{margin:0;font-size:14px;color:#f3ead9cc;flex:1}
 .aw small{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:#f3ead91f}
 .aw small.must{background:var(--caramel);color:#fff}
+.aw-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.aw-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff2;box-shadow:inset 0 0 0 2px #fff4}
+.aw-no{font-family:Anton,sans-serif;font-size:30px;color:#fff3;line-height:1}
+.aw{border-top:5px solid #e9c9a5;transition:transform .2s}
+.aw:hover{transform:translateY(-4px)}
+.aw1{background:linear-gradient(160deg,#c9854c,#7a4f31)}
+.aw2{background:linear-gradient(160deg,#2f5482,#16263d)}
+.aw3{background:linear-gradient(160deg,#a65a5f,#5a2c34);border-top-color:#f3b8b0}
+.aw4{background:linear-gradient(160deg,#3e7175,#1b3a3f);border-top-color:#a9d6cf}
+.aw5{background:linear-gradient(160deg,#4a4f63,#1f2433);border-top-color:#f0d28a}
+.aw1 em,.aw1 p{color:#fff6e6}
 .how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:h}
 .how li{counter-increment:h;background:var(--panel);border-radius:14px;padding:18px;position:relative}
 .how li::before{content:counter(h);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--cream);font-family:Anton;font-size:19px;margin-bottom:10px}
@@ -314,11 +325,11 @@ const SCENES=[
  ["19:30","🎁 Gift Swap","Cú twist","Đêm giáng sinh, rinh quà xinh iu"],
  ["20:00","🎞️ 2026, Wrapped!","Đóng máy mùa phim 2026","Chụp ảnh kỷ niệm cả đoàn và tan ca!"]];
 const CATS=[
- {id:"duo",n:"Cặp đôi màn ảnh của năm",d:"Bộ đôi có \"phản ứng hóa học\" chuẩn chỉnh: phối hợp ăn ý, bù trừ thế mạnh và cùng tạo nên những dự án đáng nhớ trong năm 2026.",ex:"Trong dự án Z, X và Y phối hợp sát sao từ lúc chuẩn bị đến ngày chạy, luôn chủ động bọc lót cho nhau",ph:"dự án nào, hai bạn phối hợp ra sao",pair:true},
- {id:"team",n:"Bạn diễn quốc dân",d:"Người luôn đặt thành công của cả đoàn lên trước, sẵn sàng chia sẻ và tiếp sức cho đồng đội.",ex:"Dù không nằm trong đầu việc của mình, X vẫn chủ động ghé hỗ trợ team chạy sự kiện",ph:"bạn ấy đã tiếp sức ở việc nào"},
- {id:"heart",n:"Trái tim phim trường",d:"Người giữ bầu không khí ấm áp, kết nối mọi người và giúp ai cũng thấy mình thuộc về đoàn phim.",ex:"X luôn để ý hỏi han và kéo thành viên mới vào cuộc trò chuyện",ph:"bạn ấy đã kết nối mọi người thế nào"},
- {id:"writer",n:"Biên kịch của năm",d:"Người mang đến những \"cú twist\" giá trị: đề xuất ý tưởng mới và biến chúng thành cải tiến thực tế.",ex:"X mang đến góc khai thác mới cho chiến dịch Y, giúp tương tác tốt hơn hẳn",ph:"ý tưởng nào, dùng ở đâu"},
- {id:"trust",n:"Bảo chứng phim trường",d:"Người giao việc là yên tâm: luôn đúng hẹn deadline, giữ vững cam kết và giúp cả ekip vận hành trơn tru.",ex:"Giao đầu việc nào cho X cũng yên tâm, luôn cập nhật tiến độ rõ ràng và đúng hẹn",ph:"việc nào cho thấy bạn ấy chắc tay"}];
+ {id:"duo",ic:"💞",n:"Cặp đôi màn ảnh của năm",d:"Bộ đôi có \"phản ứng hóa học\" chuẩn chỉnh: phối hợp ăn ý, bù trừ thế mạnh và cùng tạo nên những dự án đáng nhớ trong năm 2026.",ex:"Trong dự án Z, X và Y phối hợp sát sao từ lúc chuẩn bị đến ngày chạy, luôn chủ động bọc lót cho nhau",ph:"dự án nào, hai bạn phối hợp ra sao",pair:true},
+ {id:"team",ic:"🤝",n:"Bạn diễn quốc dân",d:"Người luôn đặt thành công của cả đoàn lên trước, sẵn sàng chia sẻ và tiếp sức cho đồng đội.",ex:"Dù không nằm trong đầu việc của mình, X vẫn chủ động ghé hỗ trợ team chạy sự kiện",ph:"bạn ấy đã tiếp sức ở việc nào"},
+ {id:"heart",ic:"❤️",n:"Trái tim phim trường",d:"Người giữ bầu không khí ấm áp, kết nối mọi người và giúp ai cũng thấy mình thuộc về đoàn phim.",ex:"X luôn để ý hỏi han và kéo thành viên mới vào cuộc trò chuyện",ph:"bạn ấy đã kết nối mọi người thế nào"},
+ {id:"writer",ic:"✍️",n:"Biên kịch của năm",d:"Người mang đến những \"cú twist\" giá trị: đề xuất ý tưởng mới và biến chúng thành cải tiến thực tế.",ex:"X mang đến góc khai thác mới cho chiến dịch Y, giúp tương tác tốt hơn hẳn",ph:"ý tưởng nào, dùng ở đâu"},
+ {id:"trust",ic:"🛡️",n:"Bảo chứng phim trường",d:"Người giao việc là yên tâm: luôn đúng hẹn deadline, giữ vững cam kết và giúp cả ekip vận hành trơn tru.",ex:"Giao đầu việc nào cho X cũng yên tâm, luôn cập nhật tiến độ rõ ràng và đúng hẹn",ph:"việc nào cho thấy bạn ấy chắc tay"}];
 const MEMBERS=["AnhBQ", "BinhNTC", "ChauLNB2", "DaNTL3", "DungNTT3", "HoaiDT2", "HuyNN9", "KhangPCB", "LinhNH8", "LinhNH9", "MaiLN3", "NgocNB6", "NgocNPB", "NhiLNY", "QuanHLM", "ThoaNTK4", "ToanLM", "TrinhMT", "TuyetNHN"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -326,7 +337,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 $("#reel").innerHTML=SCENES.map(s=>`<div class="scene"><time>${s[0]}</time><div class="txt"><h3>${s[1]}</h3><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join("");
 const DRINKS=[["Nước ép (không đường)",["Pineapple","Mango","Watermelon","Apple","Lemon","Orange","Pomelo","Apple Carrot Ginger"]],["Nước suối",["La Vie Still","Evian Still","Perrier Sparkling"]],["Nước ngọt có ga",["Coca Cola","Diet Coke","7-Up","Schweppes Soda","Schweppes Tonic","Schweppes Ginger Ale","Fever-Tree Ginger Beer"]]];
 $("#drinkList").innerHTML=DRINKS.map(([g,items])=>`<p class="dg">${esc(g)}</p><div class="choice">${items.map(d=>`<label><input type="radio" name="drink" value="${esc(d)}"> ${esc(d)}</label>`).join("")}</div>`).join("");
-$("#awCats").innerHTML=CATS.map(c=>`<article class="aw"><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải · chọn 1 đến 2 người"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p><small class="must">Dẫn chứng bắt buộc</small></article>`).join("");
+$("#awCats").innerHTML=CATS.map((c,i)=>`<article class="aw aw${i+1}"><span class="aw-top"><span class="aw-ic" aria-hidden="true">${c.ic}</span><span class="aw-no" aria-hidden="true">0${i+1}</span></span><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải · chọn 1 đến 2 người"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p></article>`).join("");
 $("#members").innerHTML=MEMBERS.map(m=>`<option value="${esc(m)}">`).join("");
 $("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>
  <div class="row"><div><label for="v_${c.id}">Người thứ nhất <span class="need">bắt buộc</span></label><input type="text" id="v_${c.id}" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div><div><label for="v_${c.id}2">Người thứ hai ${c.pair?'<span class="need">bắt buộc</span>':'<span class="opt">không bắt buộc</span>'}</label><input type="text" id="v_${c.id}2" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div></div>
