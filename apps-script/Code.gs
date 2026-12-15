@@ -36,15 +36,16 @@ function doPost(e) {
     if (!ATTEND[d.attend]) return out({ ok: false, error: 'attend' });
 
     const v = d.votes || {}, ev = d.evidence || {};
-    const duo = [canon(v.duo), canon(v.duo2)].filter(Boolean).sort((a, b) => a.localeCompare(b)).join(' & ');
+    const pick = (k, sep) => [...new Set([canon(v[k]), canon(v[k + '2'])].filter(Boolean))].sort((a, b) => a.localeCompare(b)).join(sep || ', ');
+    const duo = pick('duo', ' & ');
     const tick = b => (b ? '✓' : '');
     const when = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM HH:mm');
 
     const row = [
       domain, ATTEND[d.attend], txt(d.arrive, 40), txt(d.drink, 80), txt(d.diet, 200),
       tick(d.informed), tick(d.dress), tick(d.gift),
-      duo, txt(ev.duo), canon(v.mc), canon(v.stunt), txt(ev.stunt),
-      canon(v.writer), txt(ev.writer), canon(v.crew), txt(ev.crew), when
+      duo, txt(ev.duo), pick('team'), txt(ev.team), pick('heart'), txt(ev.heart),
+      pick('writer'), txt(ev.writer), pick('trust'), txt(ev.trust), when
     ];
 
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
