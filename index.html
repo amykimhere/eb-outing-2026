@@ -314,7 +314,7 @@ $("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(
  ${c.ev?`<div><label for="e_${c.id}">Dẫn chứng ${c.need?'<span class="need">bắt buộc</span>':'<span class="opt">không bắt buộc</span>'}</label><input type="text" id="e_${c.id}" maxlength="200" placeholder="${esc(c.ev.replace(/^(Cần|Nên) ghi: /,''))}"></div>`:""}</div></div>`).join("");
 
 
-const SCRIPT_URL="__SCRIPT_URL__";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxZ02jF8Jvi1vC8FVV6_jdUPHQG6xX4Iw-alMwU3Ch-QKnWXBf6AZEyAntf5qSY2yaXSg/exec";
 const KEY="eb2026-response";
 let mine={};try{mine=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 const canon=x=>{const t=String(x||"").trim().toLowerCase();return MEMBERS.find(m=>m.toLowerCase()===t)||""};
