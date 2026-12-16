@@ -192,6 +192,29 @@ input[type=text]:focus,select:focus{border-color:var(--caramel)}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .status{font-weight:600}
 .status.err{color:light-dark(#b23a22,#ff9c86)}
+select.dom{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--caramel) 50%),linear-gradient(135deg,var(--caramel) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select.dom:invalid,select.dom option[value=""]{color:var(--soft)}
+.okd{border:0;padding:0;background:none;overflow:visible;max-width:min(92vw,420px);width:100%}
+.okd::backdrop{background:#0b1322cc;backdrop-filter:blur(3px)}
+.okd[open]{animation:okIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes okIn{from{transform:translateY(30px) scale(.85) rotate(-3deg);opacity:0}}
+.tk{position:relative;background:#fffaf0;color:#1f2a38;border-radius:20px;padding:22px 22px 0;text-align:center;box-shadow:0 24px 60px #0008;overflow:hidden}
+.tk::before,.tk::after{content:"";position:absolute;bottom:52px;width:24px;height:24px;border-radius:50%;background:#0b1322}
+.tk::before{left:-12px}.tk::after{right:-12px}
+.tk-top{display:flex;justify-content:space-between;font:600 11px "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a4f31;padding-right:30px}
+.tk-ic{font-size:46px;margin:10px 0 2px;animation:okW 1.6s ease-in-out infinite}
+@keyframes okW{50%{transform:rotate(-10deg) scale(1.08)}}
+.tk h3{font:400 34px/1.05 Anton,sans-serif;color:#27456b;margin:4px 0 8px;letter-spacing:.01em}
+.tk p{margin:6px 0;font-size:15px;line-height:1.5}
+.tk-n b{color:#b8733f;font-size:17px}
+.tk-v{font-weight:600;color:#2f7a4b}
+.tk-hint{font:italic 600 14px/1.45 Fraunces,serif;color:#5d6673;margin-top:12px!important}
+.tk-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px}
+.tk .btn.ghost{background:transparent;color:#27456b;box-shadow:inset 0 0 0 2px #27456b}
+.tk-stub{display:flex;justify-content:space-between;border-top:2px dashed #d9c7a8;margin:0 -22px;padding:14px 22px;background:#f3ead9;font:600 12px "Be Vietnam Pro",sans-serif;color:#7a4f31;letter-spacing:.06em}
+.ok-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#f3ead9;color:#1f2a38;font-size:15px;cursor:pointer}
+.okc{position:absolute;top:-10px;font-style:normal;font-size:16px;pointer-events:none;animation:okF 2.4s ease-in forwards}
+@keyframes okF{to{transform:translateY(560px) rotate(540deg);opacity:0}}
 .status.ok{color:light-dark(#2f7a4b,#7fd39d)}
 .banner{background:var(--tint);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px}
@@ -524,7 +547,7 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
     <form id="fAll" novalidate>
       <div class="card step"><span class="num">1</span><div>
         <h3>Domain của bạn</h3>
-        <div class="row"><div><label for="fname">Gõ domain để chọn từ danh sách</label><input type="text" id="fname" maxlength="60" list="members" autocomplete="off" placeholder="vd. QuanHLM"></div></div>
+        <div class="row"><div><label for="fname">Chọn domain của bạn</label><select id="fname" class="dom" data-ph="Chạm để chọn domain"></select></div></div>
       </div></div>
 
       <div class="card step"><span class="num">2</span><div>
@@ -569,10 +592,20 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
         <div class="bar"><span><span class="dl">⏰ Hạn chót: hết ngày 20/12/2026</span><br><span class="status" id="sAll"></span></span><button class="btn" type="submit" id="btnSend">Gửi đăng ký &amp; bình chọn</button></div>
       </div>
     </form>
-    <datalist id="members"></datalist>
   </section>
 
 </main>
+<dialog class="okd" id="okd" aria-labelledby="okH"><div class="tk">
+  <button class="ok-x" type="button" data-x aria-label="Đóng">✕</button>
+  <div class="tk-top"><span>EB The Highlight Reel</span><b>Admit one</b></div>
+  <div class="tk-ic">🎟️</div>
+  <h3 id="okH">Đăng ký thành công!</h3>
+  <p class="tk-n">Vé của <b id="okName"></b></p>
+  <p id="okAtt"></p><p id="okVote" class="tk-v"></p>
+  <p class="tk-hint">Phiếu vẫn được lưu trên máy này, bạn xem lại hoặc sửa rồi gửi lại trước hết ngày 20/12 nha</p>
+  <div class="tk-b"><button class="btn" type="button" id="okView">Xem lại phiếu</button><button class="btn ghost" type="button" data-x>Đóng</button></div>
+  <div class="tk-stub"><span>23.12.2026</span><span>The Deck</span><span>No. EB-2026</span></div>
+</div></dialog>
 <dialog class="lb" id="lb" aria-label="Xem ảnh"><figure><div class="lb-film"><img id="lbImg" alt=""></div><figcaption><span id="lbCap"></span><small id="lbNo"></small></figcaption></figure><button class="lb-x" type="button" aria-label="Đóng">✕</button><button class="lb-p" type="button" aria-label="Ảnh trước">‹</button><button class="lb-n" type="button" aria-label="Ảnh sau">›</button></dialog>
 <footer><div class="sprocket" aria-hidden="true"></div><p>VNG Employer Branding Team</p></footer>
 
@@ -614,9 +647,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const DRINKS=[["Nước ép (không đường)",["Pineapple","Mango","Watermelon","Apple","Lemon","Orange","Pomelo","Apple Carrot Ginger"]],["Nước suối",["La Vie Still","Evian Still","Perrier Sparkling"]],["Nước ngọt có ga",["Coca Cola","Diet Coke","7-Up","Schweppes Soda","Schweppes Tonic","Schweppes Ginger Ale","Fever-Tree Ginger Beer"]]];
 $("#drinkList").innerHTML=DRINKS.map(([g,items])=>`<p class="dg">${esc(g)}</p><div class="choice">${items.map(d=>`<label><input type="radio" name="drink" value="${esc(d)}"> ${esc(d)}</label>`).join("")}</div>`).join("");
 $("#awCats").innerHTML=CATS.map((c,i)=>`<article class="aw aw${i+1}"><span class="aw-top"><span class="aw-ic" aria-hidden="true">${c.ic}</span><span class="aw-no" aria-hidden="true">0${i+1}</span></span><span class="pick" aria-hidden="true">${["pick tụi mình! ♡","vote me ✿","thương nè ♡","có idea nè ✦","cứ để em lo ★"][i]}</span><em>${c.pair?"2 giải · bình chọn 1 cặp":"1 giải"}</em><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p></article>`).join("");
-$("#members").innerHTML=MEMBERS.map(m=>`<option value="${esc(m)}">`).join("");
 $("#cats").innerHTML=CATS.map(c=>`<div class="cat"><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>
- <div class="row"><div><label for="v_${c.id}">Người thứ nhất <span class="need">bắt buộc</span></label><input type="text" id="v_${c.id}" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div><div><label for="v_${c.id}2">Người thứ hai ${c.pair?'<span class="need">bắt buộc</span>':'<span class="opt">không bắt buộc</span>'}</label><input type="text" id="v_${c.id}2" list="members" maxlength="40" placeholder="Gõ domain để chọn"></div></div>
+ <div class="row"><div><label for="v_${c.id}">Người thứ nhất <span class="need">bắt buộc</span></label><select id="v_${c.id}" class="dom" data-ph="Chọn domain"></select></div><div><label for="v_${c.id}2">Người thứ hai ${c.pair?'<span class="need">bắt buộc</span>':'<span class="opt">không bắt buộc</span>'}</label><select id="v_${c.id}2" class="dom" data-ph="${c.pair?"Chọn domain":"(không chọn)"}"></select></div></div>
  <div style="margin-top:12px"><label for="e_${c.id}">Dẫn chứng <span class="need">bắt buộc</span></label><input type="text" id="e_${c.id}" maxlength="300" placeholder="${esc(c.ph)}"><p class="exm">Ví dụ: ${esc(c.ex)}</p></div></div>`).join("");
 
 
@@ -638,12 +670,17 @@ function prog(){
   const s=steps(vals());const n=s.filter(x=>x[1]).length;
   $("#meter").style.width=(n/s.length*100)+"%";
 }
+function doms(){const own=$("#fname").value;
+  for(const el of document.querySelectorAll("select.dom")){const cur=el.value;
+    el.innerHTML=`<option value="">${esc(el.dataset.ph)}</option>`+MEMBERS.map(m=>`<option value="${esc(m)}"${el.id!=="fname"&&m===own?" disabled":""}>${esc(m)}${el.id!=="fname"&&m===own?" (bạn)":""}</option>`).join("");
+    el.value=cur&&!(el.id!=="fname"&&cur===own)?cur:""}}
+doms();$("#fname").addEventListener("change",doms);
 function fill(){
   if(mine.attend){const r=document.querySelector(`input[name=attend][value=${mine.attend}]`);if(r)r.checked=true}
-  if(mine.name)$("#fname").value=mine.name;for(const r of document.querySelectorAll("input[name=drink]"))r.checked=r.value===mine.drink;$("#diet").value=mine.diet||"";$("#arrive").value=mine.arrive||"";
+  if(mine.name){$("#fname").value=canon(mine.name);doms()}for(const r of document.querySelectorAll("input[name=drink]"))r.checked=r.value===mine.drink;$("#diet").value=mine.diet||"";$("#arrive").value=mine.arrive||"";
   $("#ckInfo").checked=!!mine.informed;$("#ckDress").checked=!!mine.dress;$("#giftReady").checked=!!mine.gift;
   const v=mine.votes||{},e=mine.evidence||{};
-  for(const c of CATS){$("#v_"+c.id).value=v[c.id]||"";$("#v_"+c.id+"2").value=v[c.id+"2"]||"";$("#e_"+c.id).value=e[c.id]||""}
+  for(const c of CATS){$("#v_"+c.id).value=canon(v[c.id]);$("#v_"+c.id+"2").value=canon(v[c.id+"2"]);$("#e_"+c.id).value=e[c.id]||""}
   const pf=mine.profile||{};$("#q_fun").value=pf.fun||"";$("#q_twist").value=pf.twist||"";
   prog();
 }
@@ -662,28 +699,37 @@ $("#fAll").addEventListener("submit",async e=>{e.preventDefault();const s=$("#sA
   if(going)for(const c of CATS){const d1=String(v.votes[c.id]||"").trim().toLowerCase(),d2=String(v.votes[c.id+"2"]||"").trim().toLowerCase();
     if(d1&&d2&&d1===d2){s.classList.add("err");s.textContent=c.n+" cần 2 domain khác nhau nha, bạn chọn lại người thứ hai giúp BTC.";$("#v_"+c.id+"2").focus();return}}
   const own=canon(v.name);
-  if(!own){s.classList.add("err");s.textContent="Domain của bạn chưa có trong danh sách 19 người, bạn chọn lại từ gợi ý nha.";$("#fname").focus();return}
+  if(!own){s.classList.add("err");s.textContent="Bạn chọn domain của mình trong danh sách nha.";$("#fname").focus();return}
   v.name=own;
   if(going){
     const bad=[];let self=false;
     for(const c of CATS)for(const k of [c.id,c.id+"2"]){if(!v.votes[k])continue;const m=canon(v.votes[k]);if(!m)bad.push(c.n);else{v.votes[k]=m;if(m===own)self=true}}
-    if(bad.length){s.classList.add("err");s.textContent="Domain chưa đúng ở: "+[...new Set(bad)].join(", ")+". Bạn chọn từ gợi ý nha.";return}
+    if(bad.length){s.classList.add("err");s.textContent="Domain chưa đúng ở: "+[...new Set(bad)].join(", ")+". Bạn chọn lại trong danh sách nha.";return}
     if(self){s.classList.add("err");s.textContent="Không tự vote cho mình nha, bạn chọn người khác giúp BTC.";return}
   }
-  if(saving)return;saving=true;s.textContent="Đang gửi...";
+  if(saving)return;saving=true;s.textContent="Đang gửi...";const wasSent=!!mine.updatedAt;
   const next={...v,updatedAt:Date.now()};
   try{
     const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
     const j=await r.json().catch(()=>({ok:r.ok}));
     if(!j.ok)throw new Error(j.error||"fail");
     mine=next;try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){}
-    s.classList.add("ok");s.textContent="✓ Đã gửi, hẹn gặp bạn ở phim trường!";
+    s.classList.add("ok");s.textContent="✓ Đã đăng ký thành công · bạn có thể xem lại và sửa phiếu bất cứ lúc nào trước 20/12";done(next,wasSent);
   }
   catch(err){s.classList.add("err");s.textContent="Gửi chưa được, bạn kiểm tra mạng rồi thử lại giúp BTC nha."}
   finally{saving=false}
 });
 
 if(mine&&mine.name)fill();
+function done(v,again){const d=$("#okd");
+  $("#okH").textContent=again?"Đã cập nhật phiếu!":"Đăng ký thành công!";
+  $("#okName").textContent=v.name;
+  $("#okAtt").textContent=v.attend==="no"?"Lần này bạn vắng mặt, BTC đã ghi nhận nha":"Hẹn gặp bạn 23/12 tại The Deck";
+  $("#okVote").textContent=v.attend==="no"?"":"Phiếu đề cử 5 hạng mục đã được niêm phong ✉";
+  try{d.showModal()}catch(e){d.setAttribute("open","")}
+  for(let k=0;k<26;k++){const c=document.createElement("i");c.className="okc";c.textContent="✦✿★♡🎞️"[k%5]||"✦";c.style.cssText=`left:${Math.random()*100}%;color:${["#ffd98a","#b8733f","#e9c9a5","#f3b8b0"][k%4]};animation-delay:${(Math.random()*.5).toFixed(2)}s`;d.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+$("#okd").addEventListener("click",e=>{if(e.target.id==="okd"||e.target.closest("[data-x]"))$("#okd").close()});
+$("#okView").addEventListener("click",()=>{$("#okd").close();$("#join").scrollIntoView({behavior:"smooth"})});
 // stage: photo reels + spotlight that develops them
 {
   const PH=["workshop mode on","no spoil nha!","studio day ✿","Lễ tổng kết","spelling our vibe","group selfie!","OT nhưng vui","Woo-hoo!","award night","họp xíu thôi","congrats!","it's a beautiful day","có ai hỏi không?","happy birthday!","bloom bloom ✿","mãi 18 ✨","on tour","cả nhà EB","Trung thu ✿","selfie time","say cheese!"];
