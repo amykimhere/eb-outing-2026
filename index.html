@@ -208,6 +208,7 @@ select.dom:invalid,select.dom option[value=""]{color:var(--soft)}
 .tk p{margin:6px 0;font-size:15px;line-height:1.5}
 .tk-n b{color:#b8733f;font-size:17px}
 .tk-v{font-weight:600;color:#2f7a4b}
+.tk-dc{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 2px;padding:8px 14px;border-radius:999px;background:#f3ead9;font-size:14px}.tk-dc span{color:#7a4f31;font-weight:600}.tk-dc b{color:#27456b}.tk-dc i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0002}
 .tk-hint{font:italic 600 14px/1.45 Fraunces,serif;color:#5d6673;margin-top:12px!important}
 .tk-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px}
 .tk .btn.ghost{background:transparent;color:#27456b;box-shadow:inset 0 0 0 2px #27456b}
@@ -602,6 +603,7 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
   <h3 id="okH">Đăng ký thành công!</h3>
   <p class="tk-n">Vé của <b id="okName"></b></p>
   <p id="okAtt"></p><p id="okVote" class="tk-v"></p>
+  <div class="tk-dc" id="okDc"><span>👗 Dress code</span><b>Kem · Nâu · Xanh denim</b><i style="background:#efe3cc"></i><i style="background:#7a5136"></i><i style="background:#3d6390"></i></div>
   <p class="tk-hint">Phiếu vẫn được lưu trên máy này, bạn xem lại hoặc sửa rồi gửi lại trước hết ngày 20/12 nha</p>
   <div class="tk-b"><button class="btn" type="button" id="okView">Xem lại phiếu</button><button class="btn ghost" type="button" data-x>Đóng</button></div>
   <div class="tk-stub"><span>23.12.2026</span><span>The Deck</span><span>No. EB-2026</span></div>
@@ -725,7 +727,7 @@ function done(v,again){const d=$("#okd");
   $("#okH").textContent=again?"Đã cập nhật phiếu!":"Đăng ký thành công!";
   $("#okName").textContent=v.name;
   $("#okAtt").textContent=v.attend==="no"?"Lần này bạn vắng mặt, BTC đã ghi nhận nha":"Hẹn gặp bạn 23/12 tại The Deck";
-  $("#okVote").textContent=v.attend==="no"?"":"Phiếu đề cử 5 hạng mục đã được niêm phong ✉";
+  $("#okVote").textContent=v.attend==="no"?"":"Phiếu đề cử 5 hạng mục đã được niêm phong ✉";$("#okDc").hidden=v.attend==="no";
   try{d.showModal()}catch(e){d.setAttribute("open","")}
   for(let k=0;k<26;k++){const c=document.createElement("i");c.className="okc";c.textContent="✦✿★♡🎞️"[k%5]||"✦";c.style.cssText=`left:${Math.random()*100}%;color:${["#ffd98a","#b8733f","#e9c9a5","#f3b8b0"][k%4]};animation-delay:${(Math.random()*.5).toFixed(2)}s`;d.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 $("#okd").addEventListener("click",e=>{if(e.target.id==="okd"||e.target.closest("[data-x]"))$("#okd").close()});
