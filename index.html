@@ -216,6 +216,10 @@ select.dom:invalid,select.dom option[value=""]{color:var(--soft)}
 .ok-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#f3ead9;color:#1f2a38;font-size:15px;cursor:pointer}
 .okc{position:absolute;top:-10px;font-style:normal;font-size:16px;pointer-events:none;animation:okF 2.4s ease-in forwards}
 @keyframes okF{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.closed{text-align:center;background:var(--panel);color:var(--ink);border-radius:20px;padding:26px 22px;margin:0 0 18px;border:2px dashed var(--caramel)}
+.closed .cl-ic{font-size:40px}.closed h3{font:400 30px/1.1 Anton,sans-serif;color:var(--denim2);margin:6px 0 8px}.closed p{margin:6px auto;max-width:520px;line-height:1.55}
+.closed .cl-s{font:italic 600 15px Fraunces,serif;color:var(--brown)}
+.is-closed{opacity:.72}.is-closed .btn{background:#8a8f98;box-shadow:none;cursor:not-allowed}
 .status.ok{color:light-dark(#2f7a4b,#7fd39d)}
 .banner{background:var(--tint);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px}
@@ -545,6 +549,7 @@ header.on .lamp .shade{filter:drop-shadow(0 0 18px #ffe9c4)}
 
   <section id="join" class="join">
     <div class="sec-h"><h2>🎟️ Đặt vé</h2><span class="due"><small>Hạn chót</small><b>20.12</b></span></div>
+    <div class="closed" id="closed" hidden><div class="cl-ic">🎬</div><h3>Đã đóng cổng đăng ký</h3><p>Cổng nhận phiếu đã khép lại lúc 23:59 ngày 20/12. Cảm ơn cả nhà đã tham gia, hẹn gặp nhau tối 23/12 tại The Deck nha ✿</p><p class="cl-s" id="clMine"></p></div>
     <form id="fAll" novalidate>
       <div class="card step"><span class="num">1</span><div>
         <h3>Domain của bạn</h3>
@@ -714,6 +719,7 @@ $("#fAll").addEventListener("submit",async e=>{e.preventDefault();const s=$("#sA
   try{
     const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
     const j=await r.json().catch(()=>({ok:r.ok}));
+    if(j.error==="closed"){shut();s.className="status err";s.textContent="Cổng đăng ký đã đóng lúc 23:59 ngày 20/12 rồi nha";return}
     if(!j.ok)throw new Error(j.error||"fail");
     mine=next;try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){}
     s.classList.add("ok");s.textContent="✓ Đã đăng ký thành công · bạn có thể xem lại và sửa phiếu bất cứ lúc nào trước 20/12";done(next,wasSent);
@@ -723,6 +729,12 @@ $("#fAll").addEventListener("submit",async e=>{e.preventDefault();const s=$("#sA
 });
 
 if(mine&&mine.name)fill();
+const CLOSE_AT=Date.parse("2026-12-20T23:59:59+07:00");
+function shut(){const f=$("#fAll");if(f.classList.contains("is-closed"))return;f.classList.add("is-closed");
+  for(const el of f.querySelectorAll("input,select,textarea,button"))el.disabled=true;
+  $("#btnSend").textContent="Đã đóng cổng";$("#closed").hidden=false;
+  $("#clMine").textContent=mine&&mine.name?"Phiếu của "+mine.name+" đã được ghi nhận, bạn vẫn xem lại được bên dưới":"";}
+if(Date.now()>CLOSE_AT)shut();else setTimeout(()=>{if(Date.now()>CLOSE_AT)shut()},Math.min(CLOSE_AT-Date.now()+500,2147483000));
 function done(v,again){const d=$("#okd");
   $("#okH").textContent=again?"Đã cập nhật phiếu!":"Đăng ký thành công!";
   $("#okName").textContent=v.name;

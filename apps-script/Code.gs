@@ -4,6 +4,8 @@
 const SHEET_NAME = 'Phản hồi';
 const MEMBERS = ['AnhBQ','BinhNTC','ChauLNB2','DaNTL3','DungNTT3','HoaiDT2','HuyNN9','KhangPCB',
   'LinhNH8','LinhNH9','MaiLN3','NgocNB6','NgocNPB','NhiLNY','QuanHLM','ThoaNTK4','ToanLM','TrinhMT','TuyetNHN'];
+// Hạn chót: hết ngày 20/12/2026 giờ Việt Nam (23:59:59 +07:00). Sau giờ này không nhận phiếu mới hay phiếu sửa.
+const DEADLINE = new Date('2026-12-20T23:59:59+07:00');
 const ATTEND = { yes: 'Có', late: 'Có, tới trễ', no: 'Không' };
 
 function canon(x) {
@@ -23,10 +25,11 @@ function out(obj) {
 }
 
 function doGet() {
-  return out({ ok: true, service: 'EB Outing 2026' });
+  return out({ ok: true, service: 'EB Outing 2026', closed: new Date() > DEADLINE });
 }
 
 function doPost(e) {
+  if (new Date() > DEADLINE) return out({ ok: false, error: 'closed' });
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
